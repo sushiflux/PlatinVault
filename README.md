@@ -17,8 +17,8 @@ PlatinVault bringt deine Steam-Erfolge und KI-recherchierte 100%-Guides in eine 
 - **Statistiken** zu jedem Spiel und ein **Trophäenschrank** für alle Spiele mit 100 %.
 - Deutsch und Englisch, hell und dunkel. Ein Benutzer, ohne Anmeldung – fürs eigene Heimnetz.
 
-> **Download:** Windows-Installer, Linux-Paket und Docker-Image stehen unter **Releases**. In den Unraid Community Applications ist
-> PlatinVault noch nicht – die Installation mit der Vorlage aus diesem Repository steht unten unter „Unraid“.
+> **Download:** Windows-Installer, Linux-Paket und Docker-Image stehen unter **Releases**. Auf Unraid installierst du PlatinVault
+> über die Community Applications – siehe unten unter „Unraid“.
 
 ### So sieht es aus
 
@@ -121,12 +121,15 @@ Das Linux-Paket baut dieselben Verbindungen auf wie jeder PlatinVault-Server (si
 
 ### Unraid
 
-In den Community Applications ist PlatinVault noch nicht. Bis dahin installierst du es mit der Vorlage aus diesem Repository:
+PlatinVault steht in den Community Applications: im Reiter **Apps** nach „PlatinVault“ suchen, **Install** wählen und im
+Formular danach **Apply**.
+
+Ohne Community Applications geht es auch mit der Vorlage von Hand:
 
 1. Im Unraid-Terminal die Vorlage holen:
 
    ```sh
-   wget -O /boot/config/plugins/dockerMan/templates-user/PlatinVault.xml https://raw.githubusercontent.com/sushiflux/PlatinVault/master/unraid/platinvault.xml
+   wget -O /boot/config/plugins/dockerMan/templates-user/PlatinVault.xml https://raw.githubusercontent.com/sushiflux/unraid-templates/main/templates/platinvault.xml
    ```
 
 2. Docker-Reiter → **Add Container** → bei *Template* „PlatinVault“ wählen → **Apply**.
@@ -281,8 +284,8 @@ PlatinVault brings your Steam achievements and AI-researched 100 % guides togeth
 - **Statistics** for every game and a **trophy cabinet** for every game at 100 %.
 - German and English, light and dark. One user, no sign-in – for your own home network.
 
-> **Download:** the Windows installer, the Linux package and the Docker image are under **Releases**. PlatinVault is not in the Unraid
-> Community Applications yet – installing with the template from this repository is described below under "Unraid".
+> **Download:** the Windows installer, the Linux package and the Docker image are under **Releases**. On Unraid you install
+> PlatinVault through the Community Applications – see "Unraid" below.
 
 ### What it looks like
 
@@ -382,12 +385,15 @@ The Linux package makes the same connections as any PlatinVault server (see "Pri
 
 ### Unraid
 
-PlatinVault is not in the Community Applications yet. Until then, install it with the template from this repository:
+PlatinVault is in the Community Applications: on the **Apps** tab search for "PlatinVault", choose **Install** and then
+**Apply** in the form.
+
+Without Community Applications you can also use the template by hand:
 
 1. Fetch the template in the Unraid terminal:
 
    ```sh
-   wget -O /boot/config/plugins/dockerMan/templates-user/PlatinVault.xml https://raw.githubusercontent.com/sushiflux/PlatinVault/master/unraid/platinvault.xml
+   wget -O /boot/config/plugins/dockerMan/templates-user/PlatinVault.xml https://raw.githubusercontent.com/sushiflux/unraid-templates/main/templates/platinvault.xml
    ```
 
 2. Docker tab → **Add Container** → choose "PlatinVault" under *Template* → **Apply**.
@@ -578,9 +584,9 @@ Builds: `scripts/build-windows.ps1` (installer), `scripts/build-bridge.ps1` (bri
 `scripts/build-notices.ps1` (third-party notices), `scripts/build-konzept.ps1` (handbook PDFs). Releases are built
 by [`.github/workflows/release.yml`](.github/workflows/release.yml) from a version tag.
 
-Repository layout for customers: [`unraid/platinvault.xml`](unraid/platinvault.xml) (Unraid template),
-[`ca_profile.xml`](ca_profile.xml), [`deploy/`](deploy/) (Compose package for Linux/Docker/NAS),
-[`docs/screenshots/`](docs/screenshots/), [`branding/icon.png`](branding/icon.png).
+Repository layout for customers: [`deploy/`](deploy/) (Compose package for Linux/Docker/NAS),
+[`docs/screenshots/`](docs/screenshots/), [`branding/icon.png`](branding/icon.png). The Unraid template lives in the central
+repository [`sushiflux/unraid-templates`](https://github.com/sushiflux/unraid-templates) (`templates/platinvault.xml`).
 
 ---
 

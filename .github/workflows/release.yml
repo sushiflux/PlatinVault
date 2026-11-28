@@ -242,12 +242,12 @@ jobs:
         run: |
           mkdir -p dist
           template=dist/platinvault.xml
-          # unraid/platinvault.xml in the repository is the RELEASE form (":latest" plus the "beta" and "nightly" tag choices) - the raw file customers
-          # fetch with wget; the beta and nightly templates are derived from it here
-          grep -q '<Repository>ghcr.io/sushiflux/platinvault:latest</Repository>' unraid/platinvault.xml
-          grep -q '<TemplateURL>https://raw.githubusercontent.com/sushiflux/PlatinVault/master/unraid/platinvault.xml</TemplateURL>' unraid/platinvault.xml
+          # unraid/platinvault.xml.template in the repository is the RELEASE form (":latest" plus the "beta" and "nightly" tag choices). It is not a
+          # Community Applications template itself (CA would list it twice); the raw file customers fetch is the copy in the central template repository.
+          grep -q '<Repository>ghcr.io/sushiflux/platinvault:latest</Repository>' unraid/platinvault.xml.template
+          grep -q '<TemplateURL>https://raw.githubusercontent.com/sushiflux/unraid-templates/main/templates/platinvault.xml</TemplateURL>' unraid/platinvault.xml.template
           sed "s#ghcr.io/sushiflux/platinvault:latest#ghcr.io/sushiflux/platinvault:${{ steps.version.outputs.template_tag }}#" \
-            unraid/platinvault.xml > "$template"
+            unraid/platinvault.xml.template > "$template"
           if [[ "${{ steps.version.outputs.is_prerelease }}" == "true" ]]; then
             # The beta/nightly template (hand-copied to the own Unraid for testing) has no tag choice: its default already is ":beta" / ":nightly". It has no
             # TemplateURL either (see the check at the end of this step).
