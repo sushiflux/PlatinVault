@@ -215,6 +215,10 @@ jobs:
           context: .
           file: Dockerfile
           push: true
+          # No provenance or SBOM attestation: buildx embeds the whole GitHub event (including the pusher's e-mail address) in
+          # the public image otherwise
+          provenance: false
+          sbom: false
           build-args: |
             APP_VERSION=${{ steps.version.outputs.app_version }}
             APP_VERSION_DETAIL=${{ steps.version.outputs.app_version_detail }}
