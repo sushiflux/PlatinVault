@@ -9,7 +9,7 @@ import { useMediaQuery } from '../utils/useMediaQuery'
 import { useUnlockStamp } from '../utils/unlockStamp'
 import { PopupCountdown } from './PopupCountdown'
 import { TierTrophy, tierGlow } from './platinum/TierTrophy'
-import { TrophyGlyph } from './trophies/TrophyGlyph'
+import { POPUP_ICON_IMG_PROPS, TrophyGlyph, useIconFailure } from './trophies/TrophyGlyph'
 
 // The "Vollbild" popup position: for a few seconds the whole window belongs to the achievement that was just unlocked.
 //
@@ -267,11 +267,7 @@ export function FullscreenAchievement({ achievement, gameName, onDismiss, dismis
                   style={{ gap: 'clamp(0.7rem, 1.6vh, 1.5rem)', flexDirection: portrait ? 'column' : 'row' }}
                   {...rise(TEXT_AT)}
                 >
-                  {achievement.iconUrl ? (
-                    <AchievementIcon url={achievement.iconUrl} size={size.icon} edge={edge} />
-                  ) : (
-                    <TrophyGlyph tier={tier} surface="dark" size={size.icon} className="pv-fsa-icon rounded-md" style={{ border: `2px solid ${edge}` }} />
-                  )}
+                  <AchievementIcon url={achievement.iconUrl} tier={tier} size={size.icon} edge={edge} />
                   <div className="min-w-0" style={{ textAlign: portrait ? 'center' : 'left' }}>
                     <div
                       className="pv-fsa-eyebrow font-semibold uppercase"
@@ -396,15 +392,18 @@ export function FullscreenAchievement({ achievement, gameName, onDismiss, dismis
   )
 }
 
-// The achievement's own icon; a broken image link takes the icon away instead of leaving a gap with a frame
-function AchievementIcon({ url, size, edge }: { url: string; size: string; edge: string }) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null)
-  if (failedUrl === url) return null
+// The achievement's own icon. No icon file (a game added by hand) or one that did not load: the tier glyph takes its place and its
+// size, the same fallback as in the card popup (a broken image link must never show as a broken-image symbol or leave a gap).
+function AchievementIcon({ url, tier, size, edge }: { url: string; tier: RarityTier; size: string; edge: string }) {
+  const icon = useIconFailure(url)
+  if (!url || icon.failed) {
+    return <TrophyGlyph tier={tier} surface="dark" size={size} className="pv-fsa-icon rounded-md" style={{ border: `2px solid ${edge}` }} />
+  }
   return (
     <img
       src={url}
-      alt=""
-      onError={() => setFailedUrl(url)}
+      {...POPUP_ICON_IMG_PROPS}
+      onError={icon.onError}
       className="pv-fsa-icon shrink-0 rounded-md object-cover"
       style={{ width: size, height: size, border: `2px solid ${edge}` }}
     />

@@ -7,6 +7,14 @@
 <a name="english"></a>
 ## English
 
+## v2026.12.30.0.2216 (α)
+
+### Live, Pop-ups & Statistics
+- 🔧 **Fix:** If a trophy's picture cannot be loaded, the pop-up – in the corner as well as full screen – shows the matching trophy symbol instead of a broken image.
+
+### General
+- 🔄 Technical foundation updated.
+
 ## v2026.11.27.7.26985 (α)
 
 ### ✨ New
@@ -197,6 +205,14 @@
 
 <a name="deutsch"></a>
 ## Deutsch
+
+## v2026.12.30.0.2216 (α)
+
+### Live, Popups & Statistiken
+- 🔧 **Behoben:** Kann das Bild einer Trophäe nicht geladen werden, zeigt das Popup – in der Ecke wie im Vollbild – das passende Trophäen-Symbol statt eines kaputten Bildes.
+
+### Allgemein
+- 🔄 Technische Grundlage aktualisiert.
 
 ## v2026.11.27.7.26985 (α)
 

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { LiveAchievementItemDto, RarityTier } from '../../api/types'
 import { TierIcon } from '../ui/TierIcon'
@@ -11,6 +12,19 @@ import '../../styles/live.css'
 export function trophyIconSrc(ach: Pick<LiveAchievementItemDto, 'achieved' | 'iconUrl' | 'iconGrayUrl'>): string {
   return (ach.achieved ? ach.iconUrl : ach.iconGrayUrl || ach.iconUrl) || ''
 }
+
+/**
+ * Whether the icon at `url` failed to load (offline, blocked, a file Steam no longer serves). The popups draw the tier glyph then, in
+ * the icon's own place and size, instead of the browser's broken-image symbol. The failure belongs to one address, so the next
+ * trophy starts fresh. Shared by the card popup and the full-screen popup so both react to a broken icon the same way.
+ */
+export function useIconFailure(url: string): { failed: boolean; onError: () => void } {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  return { failed: failedUrl === url, onError: () => setFailedUrl(url) }
+}
+
+/** Attributes every popup icon needs: decorative (the name is in the text next to it), and no referrer sent to the image server. */
+export const POPUP_ICON_IMG_PROPS = { alt: '', referrerPolicy: 'no-referrer' } as const
 
 interface TrophyGlyphProps {
   tier: RarityTier

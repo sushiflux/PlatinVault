@@ -10,26 +10,18 @@ English: PlatinVault contains third-party open-source components and freely usab
 
 | Bereich | Komponenten | Enthalten in |
 | --- | --- | --- |
-| Browser-App (npm) | 47 | Docker-Image (Oberfläche) |
+| Browser-App (npm) | 45 | Docker-Image (Oberfläche) |
 | Server (NuGet) | 12 (von 32 im Abhängigkeitsbaum) | Docker-Image |
 | Bridge (NuGet) | 0 (von 1 im Abhängigkeitsbaum) | Bridge-Programm (ZIP-Download, auch im Docker-Image) |
 | Windows-Programm (NuGet, zusätzlich) | 1 (von 13 enthaltenen; die übrigen stehen beim Server) | Windows-Programm `PlatinVault.exe` |
 | .NET-Laufzeiten | 3 | Windows-Programm, Installer, Bridge und Docker-Image |
 | Schriften, Medien und mitgelieferte Programme | 3 | Handbuch-PDFs, Browser-App |
-| Verschiedene Lizenztexte | 41 | - |
+| Verschiedene Lizenztexte | 40 | - |
 | Weitere Drittanbieter-Hinweise | 2 | - |
 
 ## Browser-App (npm-Pakete)
 
 Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart und Lizenzdatei stammen aus den installierten Paketen.
-
-### @babel/runtime 7.29.10
-
-- Lizenz: MIT
-- Copyright: Copyright (c) 2014-present Sebastian McKenzie and other contributors
-- Quelle: https://github.com/babel/babel
-- Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L01
 
 ### @dnd-kit/accessibility 3.1.1
 
@@ -37,7 +29,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2021, Claudéric Demers
 - Quelle: https://github.com/clauderic/dnd-kit
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L02
+- Lizenztext: L01
 
 ### @dnd-kit/core 6.3.1
 
@@ -45,7 +37,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2021, Claudéric Demers
 - Quelle: https://github.com/clauderic/dnd-kit
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L02
+- Lizenztext: L01
 
 ### @dnd-kit/sortable 10.0.0
 
@@ -53,7 +45,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2021, Claudéric Demers
 - Quelle: https://github.com/clauderic/dnd-kit
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L02
+- Lizenztext: L01
 
 ### @dnd-kit/utilities 3.2.2
 
@@ -61,7 +53,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2021, Claudéric Demers
 - Quelle: https://github.com/clauderic/dnd-kit
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L02
+- Lizenztext: L01
 
 ### @fontsource/inter 5.3.0
 
@@ -69,7 +61,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 - Quelle: https://github.com/fontsource/font-files
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L03
+- Lizenztext: L02
 
 ### @microsoft/signalr 10.0.11
 
@@ -77,7 +69,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) .NET Foundation and Contributors
 - Quelle: https://github.com/dotnet/aspnetcore
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L04
+- Lizenztext: L03
 - Hinweis: Das Paket enthält keine Lizenzdatei; Text aus https://github.com/dotnet/aspnetcore/blob/main/LICENSE.txt.
 
 ### @phosphor-icons/react 2.1.10
@@ -86,7 +78,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2020 Phosphor Icons
 - Quelle: https://github.com/phosphor-icons/react
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L05
+- Lizenztext: L04
 
 ### @remix-run/route-pattern 0.22.1
 
@@ -94,39 +86,39 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2025 Shopify Inc.
 - Quelle: https://github.com/remix-run/remix
 - Enthalten in: Browser-App (Oberfläche)
+- Lizenztext: L05
+
+### @tabler/icons 3.57.0
+
+- Lizenz: MIT
+- Copyright: Copyright (c) 2020-2026 Paweł Kuna
+- Quelle: https://github.com/tabler/tabler-icons
+- Enthalten in: Browser-App (Oberfläche)
 - Lizenztext: L06
 
-### @tabler/icons 3.50.0
+### @tabler/icons-react 3.57.0
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2020-2026 Paweł Kuna
 - Quelle: https://github.com/tabler/tabler-icons
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L07
+- Lizenztext: L06
 
-### @tabler/icons-react 3.50.0
-
-- Lizenz: MIT
-- Copyright: Copyright (c) 2020-2026 Paweł Kuna
-- Quelle: https://github.com/tabler/tabler-icons
-- Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L07
-
-### @tanstack/query-core 5.105.3
+### @tanstack/query-core 5.108.7
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2021-present Tanner Linsley
 - Quelle: https://github.com/TanStack/query
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L08
+- Lizenztext: L07
 
-### @tanstack/react-query 5.105.3
+### @tanstack/react-query 5.108.7
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2021-present Tanner Linsley
 - Quelle: https://github.com/TanStack/query
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L08
+- Lizenztext: L07
 
 ### @types/canvas-confetti 1.9.0
 
@@ -134,7 +126,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) Microsoft Corporation.
 - Quelle: https://github.com/DefinitelyTyped/DefinitelyTyped
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L09
+- Lizenztext: L08
 
 ### abort-controller 3.0.0
 
@@ -142,7 +134,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2017 Toru Nagashima
 - Quelle: https://github.com/mysticatea/abort-controller
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L10
+- Lizenztext: L09
 
 ### canvas-confetti 1.9.4
 
@@ -150,7 +142,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2020, Kiril Vatev / copyright notice and this permission notice appear in all copies.
 - Quelle: https://github.com/catdad/canvas-confetti
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L11
+- Lizenztext: L10
 
 ### cookie-es 3.1.1
 
@@ -158,7 +150,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2012-2014 Roman Shtylman <shtylman@gmail.com> / Copyright (c) 2015 Douglas Christopher Wilson <doug@somethingdoug.com> / Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/)
 - Quelle: https://github.com/unjs/cookie-es
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L12
+- Lizenztext: L11
 
 ### country-flag-icons 1.6.20
 
@@ -166,7 +158,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2020 @catamphetamine <purecatamphetamine@gmail.com>
 - Quelle: https://gitlab.com/catamphetamine/country-flag-icons
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L13
+- Lizenztext: L12
 
 ### event-target-shim 5.0.1
 
@@ -174,7 +166,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2015 Toru Nagashima
 - Quelle: https://github.com/mysticatea/event-target-shim
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L14
+- Lizenztext: L13
 
 ### eventsource 2.0.2
 
@@ -182,7 +174,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) EventSource GitHub organisation
 - Quelle: https://github.com/EventSource/eventsource
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L15
+- Lizenztext: L14
 
 ### fetch-cookie 2.2.0
 
@@ -190,15 +182,15 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Autor laut package.json: Val (https://val.codejam.info)
 - Quelle: https://github.com/valeriangalliat/fetch-cookie
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L16
+- Lizenztext: L15
 
-### framer-motion 14.9.0
+### framer-motion 15.0.2
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2018 Framer B.V.
 - Quelle: https://github.com/motiondivision/motion/
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L18
+- Lizenztext: L17
 
 ### html-parse-stringify 4.0.1
 
@@ -206,39 +198,39 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2025 Henrik Joreteg <henrik@joreteg.com> / Copyright (c) 2026-present i18next (https://github.com/i18next)
 - Quelle: https://github.com/i18next/html-parse-stringify
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L19
+- Lizenztext: L18
 
-### i18next 26.7.1
+### i18next 27.2.12
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2011-present i18next
 - Quelle: https://github.com/i18next/i18next
 - Enthalten in: Browser-App (Oberfläche)
+- Lizenztext: L19
+
+### motion 15.0.2
+
+- Lizenz: MIT
+- Copyright: Copyright (c) 2024 [Motion](https://motion.dev) B.V.
+- Quelle: https://github.com/motiondivision/motion
+- Enthalten in: Browser-App (Oberfläche)
 - Lizenztext: L20
 
-### motion 14.9.0
+### motion-dom 15.0.2
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2024 [Motion](https://motion.dev) B.V.
 - Quelle: https://github.com/motiondivision/motion
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L21
+- Lizenztext: L20
 
-### motion-dom 14.9.0
-
-- Lizenz: MIT
-- Copyright: Copyright (c) 2024 [Motion](https://motion.dev) B.V.
-- Quelle: https://github.com/motiondivision/motion
-- Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L21
-
-### motion-utils 14.7.0
+### motion-utils 15.0.0
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2024 [Motion](https://motion.dev) B.V.
 - Quelle: https://github.com/motiondivision/motion
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L21
+- Lizenztext: L20
 
 ### node-fetch 2.7.0
 
@@ -246,7 +238,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2016 David Frank
 - Quelle: https://github.com/bitinn/node-fetch
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L22
+- Lizenztext: L21
 
 ### psl 1.15.0
 
@@ -254,7 +246,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2017 Lupo Montero lupomontero@gmail.com
 - Quelle: https://github.com/lupomontero/psl
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L26
+- Lizenztext: L25
 
 ### punycode 2.3.1
 
@@ -262,7 +254,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright Mathias Bynens <https://mathiasbynens.be/>
 - Quelle: https://github.com/mathiasbynens/punycode.js
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L27
+- Lizenztext: L26
 
 ### querystringify 2.2.0
 
@@ -270,7 +262,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2015 Unshift.io, Arnout Kazemier,  the Contributors.
 - Quelle: https://github.com/unshiftio/querystringify
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L28
+- Lizenztext: L27
 
 ### react 19.3.1
 
@@ -278,7 +270,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
 - Quelle: https://github.com/react/react
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L29
+- Lizenztext: L28
 
 ### react-dom 19.3.1
 
@@ -286,23 +278,23 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
 - Quelle: https://github.com/react/react
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L29
+- Lizenztext: L28
 
-### react-i18next 17.1.11
+### react-i18next 18.0.3
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2015-present i18next
 - Quelle: https://github.com/i18next/react-i18next
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L30
+- Lizenztext: L29
 
-### react-router 8.5.1
+### react-router 8.5.4
 
 - Lizenz: MIT
 - Copyright: Copyright (c) React Training LLC 2015-2019 / Copyright (c) Remix Software Inc. 2020-2021 / Copyright (c) Shopify Inc. 2022-2023
 - Quelle: https://github.com/remix-run/react-router
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L31
+- Lizenztext: L30
 
 ### requires-port 1.0.0
 
@@ -310,7 +302,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2015 Unshift.io, Arnout Kazemier,  the Contributors.
 - Quelle: https://github.com/unshiftio/requires-port
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L28
+- Lizenztext: L27
 
 ### scheduler 0.28.0
 
@@ -318,7 +310,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
 - Quelle: https://github.com/react/react
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L29
+- Lizenztext: L28
 
 ### set-cookie-parser 2.7.3
 
@@ -326,7 +318,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/)
 - Quelle: https://github.com/nfriedly/set-cookie-parser
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L32
+- Lizenztext: L31
 
 ### tough-cookie 4.1.4
 
@@ -334,7 +326,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2015, Salesforce.com, Inc.
 - Quelle: https://github.com/salesforce/tough-cookie
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L17
+- Lizenztext: L16
 
 ### tr46 0.0.3
 
@@ -342,7 +334,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) Sebastian Mayr
 - Quelle: https://github.com/Sebmaster/tr46.js
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L23
+- Lizenztext: L22
 - Hinweis: Das Paket enthält keine Lizenzdatei; Text aus https://github.com/Sebmaster/tr46.js/blob/master/LICENSE.md.
 
 ### tslib 2.8.1
@@ -351,7 +343,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) Microsoft Corporation.
 - Quelle: https://github.com/Microsoft/tslib
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L33
+- Lizenztext: L32
 
 ### universalify 0.2.0
 
@@ -359,7 +351,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2017, Ryan Zimmerman <opensrc@ryanzim.com>
 - Quelle: https://github.com/RyanZim/universalify
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L34
+- Lizenztext: L33
 
 ### url-parse 1.5.10
 
@@ -367,15 +359,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2015 Unshift.io, Arnout Kazemier,  the Contributors.
 - Quelle: https://github.com/unshiftio/url-parse
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L28
-
-### use-sync-external-store 1.7.0
-
-- Lizenz: MIT
-- Copyright: Copyright (c) Meta Platforms, Inc. and affiliates.
-- Quelle: https://github.com/react/react
-- Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L29
+- Lizenztext: L27
 
 ### webidl-conversions 3.0.1
 
@@ -383,7 +367,7 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2014, Domenic Denicola
 - Quelle: https://github.com/jsdom/webidl-conversions
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L24
+- Lizenztext: L23
 
 ### whatwg-url 5.0.0
 
@@ -391,91 +375,91 @@ Quelle: `frontend/package-lock.json`, nur Produktionsabhängigkeiten. Lizenzart 
 - Copyright: Copyright (c) 2015–2016 Sebastian Mayr
 - Quelle: https://github.com/jsdom/whatwg-url
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L25
+- Lizenztext: L24
 
-### ws 7.5.13
+### ws 7.5.15
 
 - Lizenz: MIT
 - Copyright: Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
 - Quelle: https://github.com/websockets/ws
 - Enthalten in: Browser-App (Oberfläche)
-- Lizenztext: L35
+- Lizenztext: L34
 
 ## Server (NuGet-Pakete)
 
 Quelle: Abhängigkeitsliste (`deps.json`) des veröffentlichten Servers `Companion.Api`.
 
-### Microsoft.Data.Sqlite.Core 11.0.0
+### Microsoft.Data.Sqlite.Core 11.0.1
 
 - Lizenz: MIT
 - Copyright: © Microsoft Corporation. All rights reserved.
 - Quelle: https://docs.microsoft.com/dotnet/standard/data/sqlite/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L36
+- Lizenztext: L35
 - Hinweis: Das Paket enthält keine Lizenzdatei; Standardtext der Lizenz, Copyright-Zeile aus den Paketangaben (nuspec).
 
-### Microsoft.EntityFrameworkCore 11.0.0
+### Microsoft.EntityFrameworkCore 11.0.1
 
 - Lizenz: MIT
 - Copyright: © Microsoft Corporation. All rights reserved.
 - Quelle: https://docs.microsoft.com/ef/core/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L36
+- Lizenztext: L35
 - Hinweis: Das Paket enthält keine Lizenzdatei; Standardtext der Lizenz, Copyright-Zeile aus den Paketangaben (nuspec).
 
-### Microsoft.EntityFrameworkCore.Abstractions 11.0.0
+### Microsoft.EntityFrameworkCore.Abstractions 11.0.1
 
 - Lizenz: MIT
 - Copyright: © Microsoft Corporation. All rights reserved.
 - Quelle: https://docs.microsoft.com/ef/core/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L36
+- Lizenztext: L35
 - Hinweis: Das Paket enthält keine Lizenzdatei; Standardtext der Lizenz, Copyright-Zeile aus den Paketangaben (nuspec).
 
-### Microsoft.EntityFrameworkCore.Relational 11.0.0
+### Microsoft.EntityFrameworkCore.Relational 11.0.1
 
 - Lizenz: MIT
 - Copyright: © Microsoft Corporation. All rights reserved.
 - Quelle: https://docs.microsoft.com/ef/core/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L36
+- Lizenztext: L35
 - Hinweis: Das Paket enthält keine Lizenzdatei; Standardtext der Lizenz, Copyright-Zeile aus den Paketangaben (nuspec).
 
-### Microsoft.EntityFrameworkCore.Sqlite 11.0.0
+### Microsoft.EntityFrameworkCore.Sqlite 11.0.1
 
 - Lizenz: MIT
 - Copyright: © Microsoft Corporation. All rights reserved.
 - Quelle: https://docs.microsoft.com/ef/core/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L36
+- Lizenztext: L35
 - Hinweis: Das Paket enthält keine Lizenzdatei; Standardtext der Lizenz, Copyright-Zeile aus den Paketangaben (nuspec).
 
-### Microsoft.EntityFrameworkCore.Sqlite.Core 11.0.0
+### Microsoft.EntityFrameworkCore.Sqlite.Core 11.0.1
 
 - Lizenz: MIT
 - Copyright: © Microsoft Corporation. All rights reserved.
 - Quelle: https://docs.microsoft.com/ef/core/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L36
+- Lizenztext: L35
 - Hinweis: Das Paket enthält keine Lizenzdatei; Standardtext der Lizenz, Copyright-Zeile aus den Paketangaben (nuspec).
 
-### Microsoft.Extensions.DependencyModel 11.0.0
+### Microsoft.Extensions.DependencyModel 11.0.1
 
 - Lizenz: MIT
 - Copyright: © Microsoft Corporation. All rights reserved.
 - Quelle: https://dot.net/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L36
+- Lizenztext: L35
 - Weitere Hinweise: N01
 - Hinweis: Das Paket enthält keine Lizenzdatei; Standardtext der Lizenz, Copyright-Zeile aus den Paketangaben (nuspec).
 
-### SQLite 3.53.4
+### SQLite 3.55.0
 
 - Lizenz: siehe Lizenzdatei
 - Copyright: Copyright 2014-2026 SourceGear, LLC
 - Quelle: https://sqlite.org/
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L37, L38
+- Lizenztext: L36, L37
 - Hinweis: Die Lizenzdatei des Pakets verweist nur auf die Quelle; Text aus https://sqlite.org/copyright.html.
 
 ### SQLitePCLRaw.bundle_e_sqlite3 3.0.5
@@ -484,7 +468,7 @@ Quelle: Abhängigkeitsliste (`deps.json`) des veröffentlichten Servers `Compani
 - Copyright: copyright notice that is included in or attached to the work / copyright license to reproduce, prepare Derivative Works of, / (c) You must retain, in the Source form of any Derivative Works / Copyright [yyyy] [name of copyright owner]
 - Quelle: https://github.com/ericsink/SQLitePCL.raw
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L39
+- Lizenztext: L38
 - Hinweis: Das Paket enthält keine Lizenzdatei; Text aus https://github.com/ericsink/SQLitePCL.raw/blob/v3.0.5/LICENSE.TXT + NOTICE.TXT.
 
 ### SQLitePCLRaw.config.e_sqlite3 3.0.5
@@ -493,7 +477,7 @@ Quelle: Abhängigkeitsliste (`deps.json`) des veröffentlichten Servers `Compani
 - Copyright: copyright notice that is included in or attached to the work / copyright license to reproduce, prepare Derivative Works of, / (c) You must retain, in the Source form of any Derivative Works / Copyright [yyyy] [name of copyright owner]
 - Quelle: https://github.com/ericsink/SQLitePCL.raw
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L39
+- Lizenztext: L38
 - Hinweis: Das Paket enthält keine Lizenzdatei; Text aus https://github.com/ericsink/SQLitePCL.raw/blob/v3.0.5/LICENSE.TXT + NOTICE.TXT.
 
 ### SQLitePCLRaw.core 3.0.5
@@ -502,7 +486,7 @@ Quelle: Abhängigkeitsliste (`deps.json`) des veröffentlichten Servers `Compani
 - Copyright: copyright notice that is included in or attached to the work / copyright license to reproduce, prepare Derivative Works of, / (c) You must retain, in the Source form of any Derivative Works / Copyright [yyyy] [name of copyright owner]
 - Quelle: https://github.com/ericsink/SQLitePCL.raw
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L39
+- Lizenztext: L38
 - Hinweis: Das Paket enthält keine Lizenzdatei; Text aus https://github.com/ericsink/SQLitePCL.raw/blob/v3.0.5/LICENSE.TXT + NOTICE.TXT.
 
 ### SQLitePCLRaw.provider.e_sqlite3 3.0.5
@@ -511,7 +495,7 @@ Quelle: Abhängigkeitsliste (`deps.json`) des veröffentlichten Servers `Compani
 - Copyright: copyright notice that is included in or attached to the work / copyright license to reproduce, prepare Derivative Works of, / (c) You must retain, in the Source form of any Derivative Works / Copyright [yyyy] [name of copyright owner]
 - Quelle: https://github.com/ericsink/SQLitePCL.raw
 - Enthalten in: Server (Docker-Image)
-- Lizenztext: L39
+- Lizenztext: L38
 - Hinweis: Das Paket enthält keine Lizenzdatei; Text aus https://github.com/ericsink/SQLitePCL.raw/blob/v3.0.5/LICENSE.TXT + NOTICE.TXT.
 
 ## Bridge (NuGet-Pakete)
@@ -524,13 +508,13 @@ Quelle: Abhängigkeitsliste (`deps.json`) der veröffentlichten, eigenständigen
 
 Quelle: Abhängigkeitslisten (`deps.json`) des veröffentlichten Windows-Programms `PlatinVault.Desktop` (enthält den Server) und des Installers `PlatinVault.Setup`. Aufgeführt sind nur die Pakete, die nicht schon beim Server oder bei der Bridge stehen.
 
-### Microsoft.Web.WebView2 1.0.4314.35
+### Microsoft.Web.WebView2 1.0.4370.26
 
 - Lizenz: BSD-3-Clause
 - Copyright: Copyright (C) Microsoft Corporation. All rights reserved. / copyright notice, this list of conditions and the following disclaimer
 - Quelle: https://aka.ms/webview
 - Enthalten in: Windows-Programm (PlatinVault.exe)
-- Lizenztext: L40
+- Lizenztext: L39
 
 ### Microsoft Edge WebView2 Runtime
 
@@ -540,30 +524,30 @@ Quelle: Abhängigkeitslisten (`deps.json`) des veröffentlichten Windows-Program
 
 Windows-Programm, Installer und Bridge sind eigenständig veröffentlicht (die Laufzeit steckt in ihren Dateien), der Server läuft im Docker-Image auf der offiziellen Laufzeit. Lizenz und Drittanbieter-Hinweise stammen aus den offiziellen Laufzeitpaketen von Microsoft.
 
-### .NET Runtime (Microsoft.NETCore.App) 11.0.0
+### .NET Runtime (Microsoft.NETCore.App) 11.0.1
 
 - Lizenz: MIT
 - Copyright: Copyright (c) .NET Foundation and Contributors
 - Quelle: https://github.com/dotnet/runtime
 - Enthalten in: Windows-Programm und Installer (eigenständig enthalten), Bridge (eigenständig in PlatinVault.Bridge.exe enthalten) und Docker-Image (offizielles Basis-Image mcr.microsoft.com/dotnet/aspnet:11.0)
-- Lizenztext: L04
+- Lizenztext: L03
 - Weitere Hinweise: N01
 
-### .NET Windows Desktop Runtime (Microsoft.WindowsDesktop.App, Windows Forms) 11.0.0
+### .NET Windows Desktop Runtime (Microsoft.WindowsDesktop.App, Windows Forms) 11.0.1
 
 - Lizenz: MIT
 - Copyright: Copyright (c) .NET Foundation and Contributors
 - Quelle: https://github.com/dotnet/winforms
 - Enthalten in: Windows-Programm und Installer (eigenständig enthalten), Bridge (eigenständig in PlatinVault.Bridge.exe enthalten)
-- Lizenztext: L04
+- Lizenztext: L03
 
-### ASP.NET Core Runtime (Microsoft.AspNetCore.App) 11.0.0
+### ASP.NET Core Runtime (Microsoft.AspNetCore.App) 11.0.1
 
 - Lizenz: MIT
 - Copyright: Copyright (c) .NET Foundation and Contributors
 - Quelle: https://github.com/dotnet/aspnetcore
 - Enthalten in: Windows-Programm (eigenständig enthalten, Server im Programm) und Docker-Image (Server, offizielles Basis-Image mcr.microsoft.com/dotnet/aspnet:11.0)
-- Lizenztext: L04
+- Lizenztext: L03
 - Weitere Hinweise: N02
 
 ### Linux-Basis-Image des Docker-Images
@@ -582,7 +566,7 @@ Dateien, die als Teil des Produkts ausgeliefert werden und keine Pakete sind.
 - Copyright: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 - Quelle: https://github.com/rsms/inter
 - Enthalten in: Browser-App und Windows-Programm (Oberfläche, mit der App ausgeliefert) und Handbuch-PDFs (Schrift ist in die PDF-Dateien eingebettet)
-- Lizenztext: L03
+- Lizenztext: L02
 
 ### JetBrains Mono (Schrift)
 
@@ -591,7 +575,7 @@ Dateien, die als Teil des Produkts ausgeliefert werden und keine Pakete sind.
 - Copyright: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 - Quelle: https://github.com/JetBrains/JetBrainsMono
 - Enthalten in: Handbuch-PDFs (Schrift ist in die PDF-Dateien eingebettet)
-- Lizenztext: L41
+- Lizenztext: L40
 
 ### Trophäen-Klänge (Themes Kristall, Orchester, Spieluhr)
 
@@ -607,36 +591,7 @@ Dateien, die als Teil des Produkts ausgeliefert werden und keine Pakete sind.
 
 Die Lizenztexte im Original. Die Kennung steht bei jeder Komponente oben.
 
-### L01 - MIT - Copyright (c) 2014-present Sebastian McKenzie and other contributors
-
-Gilt für: @babel/runtime@7.29.10
-
-```text
-MIT License
-
-Copyright (c) 2014-present Sebastian McKenzie and other contributors
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
-
-### L02 - MIT - Copyright (c) 2021, Claudéric Demers
+### L01 - MIT - Copyright (c) 2021, Claudéric Demers
 
 Gilt für: @dnd-kit/accessibility@3.1.1, @dnd-kit/core@6.3.1, @dnd-kit/sortable@10.0.0, @dnd-kit/utilities@3.2.2
 
@@ -664,7 +619,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L03 - OFL-1.1 - Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+### L02 - OFL-1.1 - Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 Gilt für: @fontsource/inter@5.3.0, Inter (Schrift)
 
@@ -763,7 +718,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-### L04 - MIT - Copyright (c) .NET Foundation and Contributors
+### L03 - MIT - Copyright (c) .NET Foundation and Contributors
 
 Gilt für: @microsoft/signalr@10.0.11, .NET Runtime (Microsoft.NETCore.App), .NET Windows Desktop Runtime (Microsoft.WindowsDesktop.App, Windows Forms), ASP.NET Core Runtime (Microsoft.AspNetCore.App)
 
@@ -793,7 +748,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L05 - MIT - Copyright (c) 2020 Phosphor Icons
+### L04 - MIT - Copyright (c) 2020 Phosphor Icons
 
 Gilt für: @phosphor-icons/react@2.1.10
 
@@ -821,7 +776,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L06 - MIT - Copyright (c) 2025 Shopify Inc.
+### L05 - MIT - Copyright (c) 2025 Shopify Inc.
 
 Gilt für: @remix-run/route-pattern@0.22.1
 
@@ -849,9 +804,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L07 - MIT - Copyright (c) 2020-2026 Paweł Kuna
+### L06 - MIT - Copyright (c) 2020-2026 Paweł Kuna
 
-Gilt für: @tabler/icons@3.50.0, @tabler/icons-react@3.50.0
+Gilt für: @tabler/icons@3.57.0, @tabler/icons-react@3.57.0
 
 ```text
 MIT License
@@ -877,9 +832,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L08 - MIT - Copyright (c) 2021-present Tanner Linsley
+### L07 - MIT - Copyright (c) 2021-present Tanner Linsley
 
-Gilt für: @tanstack/query-core@5.105.3, @tanstack/react-query@5.105.3
+Gilt für: @tanstack/query-core@5.108.7, @tanstack/react-query@5.108.7
 
 ```text
 MIT License
@@ -905,7 +860,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L09 - MIT - Copyright (c) Microsoft Corporation.
+### L08 - MIT - Copyright (c) Microsoft Corporation.
 
 Gilt für: @types/canvas-confetti@1.9.0
 
@@ -933,7 +888,7 @@ Gilt für: @types/canvas-confetti@1.9.0
     SOFTWARE
 ```
 
-### L10 - MIT - Copyright (c) 2017 Toru Nagashima
+### L09 - MIT - Copyright (c) 2017 Toru Nagashima
 
 Gilt für: abort-controller@3.0.0
 
@@ -961,7 +916,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L11 - ISC - Copyright (c) 2020, Kiril Vatev
+### L10 - ISC - Copyright (c) 2020, Kiril Vatev
 
 Gilt für: canvas-confetti@1.9.4
 
@@ -983,7 +938,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### L12 - MIT - Copyright (c) 2012-2014 Roman Shtylman <shtylman@gmail.com>
+### L11 - MIT - Copyright (c) 2012-2014 Roman Shtylman <shtylman@gmail.com>
 
 Gilt für: cookie-es@3.1.1
 
@@ -1018,7 +973,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L13 - MIT - Copyright (c) 2020 @catamphetamine <purecatamphetamine@gmail.com>
+### L12 - MIT - Copyright (c) 2020 @catamphetamine <purecatamphetamine@gmail.com>
 
 Gilt für: country-flag-icons@1.6.20
 
@@ -1047,7 +1002,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### L14 - MIT - Copyright (c) 2015 Toru Nagashima
+### L13 - MIT - Copyright (c) 2015 Toru Nagashima
 
 Gilt für: event-target-shim@5.0.1
 
@@ -1075,7 +1030,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L15 - MIT - Copyright (c) EventSource GitHub organisation
+### L14 - MIT - Copyright (c) EventSource GitHub organisation
 
 Gilt für: eventsource@2.0.2
 
@@ -1104,7 +1059,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### L16 - Unlicense - fetch-cookie
+### L15 - Unlicense - fetch-cookie
 
 Gilt für: fetch-cookie@2.2.0
 
@@ -1135,7 +1090,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ```
 
-### L17 - BSD-3-Clause - Copyright (c) 2015, Salesforce.com, Inc.
+### L16 - BSD-3-Clause - Copyright (c) 2015, Salesforce.com, Inc.
 
 Gilt für: tough-cookie@4.1.4
 
@@ -1154,9 +1109,9 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L18 - MIT - Copyright (c) 2018 Framer B.V.
+### L17 - MIT - Copyright (c) 2018 Framer B.V.
 
-Gilt für: framer-motion@14.9.0
+Gilt für: framer-motion@15.0.2
 
 ```text
 The MIT License (MIT)
@@ -1182,7 +1137,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L19 - MIT - Copyright (c) 2025 Henrik Joreteg <henrik@joreteg.com>
+### L18 - MIT - Copyright (c) 2025 Henrik Joreteg <henrik@joreteg.com>
 
 Gilt für: html-parse-stringify@4.0.1
 
@@ -1211,9 +1166,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L20 - MIT - Copyright (c) 2011-present i18next
+### L19 - MIT - Copyright (c) 2011-present i18next
 
-Gilt für: i18next@26.7.1
+Gilt für: i18next@27.2.12
 
 ```text
 The MIT License (MIT)
@@ -1239,9 +1194,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L21 - MIT - Copyright (c) 2024 [Motion](https://motion.dev) B.V.
+### L20 - MIT - Copyright (c) 2024 [Motion](https://motion.dev) B.V.
 
-Gilt für: motion@14.9.0, motion-dom@14.9.0, motion-utils@14.7.0
+Gilt für: motion@15.0.2, motion-dom@15.0.2, motion-utils@15.0.0
 
 ```text
 The MIT License (MIT)
@@ -1267,7 +1222,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L22 - MIT - Copyright (c) 2016 David Frank
+### L21 - MIT - Copyright (c) 2016 David Frank
 
 Gilt für: node-fetch@2.7.0
 
@@ -1295,7 +1250,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L23 - MIT - Copyright (c) Sebastian Mayr
+### L22 - MIT - Copyright (c) Sebastian Mayr
 
 Gilt für: tr46@0.0.3
 
@@ -1323,7 +1278,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L24 - BSD-2-Clause - Copyright (c) 2014, Domenic Denicola
+### L23 - BSD-2-Clause - Copyright (c) 2014, Domenic Denicola
 
 Gilt für: webidl-conversions@3.0.1
 
@@ -1342,7 +1297,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L25 - MIT - Copyright (c) 2015–2016 Sebastian Mayr
+### L24 - MIT - Copyright (c) 2015–2016 Sebastian Mayr
 
 Gilt für: whatwg-url@5.0.0
 
@@ -1370,7 +1325,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### L26 - MIT - Copyright (c) 2017 Lupo Montero lupomontero@gmail.com
+### L25 - MIT - Copyright (c) 2017 Lupo Montero lupomontero@gmail.com
 
 Gilt für: psl@1.15.0
 
@@ -1386,7 +1341,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### L27 - MIT - Copyright Mathias Bynens <https://mathiasbynens.be/>
+### L26 - MIT - Copyright Mathias Bynens <https://mathiasbynens.be/>
 
 Gilt für: punycode@2.3.1
 
@@ -1413,7 +1368,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### L28 - MIT - Copyright (c) 2015 Unshift.io, Arnout Kazemier,  the Contributors.
+### L27 - MIT - Copyright (c) 2015 Unshift.io, Arnout Kazemier,  the Contributors.
 
 Gilt für: querystringify@2.2.0, requires-port@1.0.0, url-parse@1.5.10
 
@@ -1441,9 +1396,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L29 - MIT - Copyright (c) Meta Platforms, Inc. and affiliates.
+### L28 - MIT - Copyright (c) Meta Platforms, Inc. and affiliates.
 
-Gilt für: react@19.3.1, react-dom@19.3.1, scheduler@0.28.0, use-sync-external-store@1.7.0
+Gilt für: react@19.3.1, react-dom@19.3.1, scheduler@0.28.0
 
 ```text
 MIT License
@@ -1469,9 +1424,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L30 - MIT - Copyright (c) 2015-present i18next
+### L29 - MIT - Copyright (c) 2015-present i18next
 
-Gilt für: react-i18next@17.1.11
+Gilt für: react-i18next@18.0.3
 
 ```text
 The MIT License (MIT)
@@ -1497,9 +1452,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L31 - MIT - Copyright (c) React Training LLC 2015-2019
+### L30 - MIT - Copyright (c) React Training LLC 2015-2019
 
-Gilt für: react-router@8.5.1
+Gilt für: react-router@8.5.4
 
 ```text
 MIT License
@@ -1527,7 +1482,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L32 - MIT - Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/)
+### L31 - MIT - Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/)
 
 Gilt für: set-cookie-parser@2.7.3
 
@@ -1555,7 +1510,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### L33 - 0BSD - Copyright (c) Microsoft Corporation.
+### L32 - 0BSD - Copyright (c) Microsoft Corporation.
 
 Gilt für: tslib@2.8.1
 
@@ -1574,7 +1529,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-### L34 - MIT - Copyright (c) 2017, Ryan Zimmerman <opensrc@ryanzim.com>
+### L33 - MIT - Copyright (c) 2017, Ryan Zimmerman <opensrc@ryanzim.com>
 
 Gilt für: universalify@0.2.0
 
@@ -1601,9 +1556,9 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### L35 - MIT - Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
+### L34 - MIT - Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
 
-Gilt für: ws@7.5.13
+Gilt für: ws@7.5.15
 
 ```text
 The MIT License (MIT)
@@ -1629,9 +1584,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### L36 - MIT (Standardtext, ohne Copyright-Zeile)
+### L35 - MIT (Standardtext, ohne Copyright-Zeile)
 
-Gilt für: Microsoft.Data.Sqlite.Core@11.0.0, Microsoft.EntityFrameworkCore@11.0.0, Microsoft.EntityFrameworkCore.Abstractions@11.0.0, Microsoft.EntityFrameworkCore.Relational@11.0.0, Microsoft.EntityFrameworkCore.Sqlite@11.0.0, Microsoft.EntityFrameworkCore.Sqlite.Core@11.0.0, Microsoft.Extensions.DependencyModel@11.0.0
+Gilt für: Microsoft.Data.Sqlite.Core@11.0.1, Microsoft.EntityFrameworkCore@11.0.1, Microsoft.EntityFrameworkCore.Abstractions@11.0.1, Microsoft.EntityFrameworkCore.Relational@11.0.1, Microsoft.EntityFrameworkCore.Sqlite@11.0.1, Microsoft.EntityFrameworkCore.Sqlite.Core@11.0.1, Microsoft.Extensions.DependencyModel@11.0.1
 
 ```text
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
@@ -1650,9 +1605,9 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTI
 USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### L37 - siehe Lizenzdatei - SQLite
+### L36 - siehe Lizenzdatei - SQLite
 
-Gilt für: SQLite@3.53.4
+Gilt für: SQLite@3.55.0
 
 ```text
 SQLite is Public Domain
@@ -1660,9 +1615,9 @@ SQLite is Public Domain
 https://sqlite.org/copyright.html
 ```
 
-### L38 - siehe Lizenzdatei - https://sqlite.org/copyright.html
+### L37 - siehe Lizenzdatei - https://sqlite.org/copyright.html
 
-Gilt für: SQLite@3.53.4
+Gilt für: SQLite@3.55.0
 
 ```text
 SQLite Is Public Domain
@@ -1700,7 +1655,7 @@ on file.  So the SQLite code base is clean and is
 uncontaminated with licensed code from other projects.
 ```
 
-### L39 - Apache-2.0 - copyright notice that is included in or attached to the work
+### L38 - Apache-2.0 - copyright notice that is included in or attached to the work
 
 Gilt für: SQLitePCLRaw.bundle_e_sqlite3@3.0.5, SQLitePCLRaw.config.e_sqlite3@3.0.5, SQLitePCLRaw.core@3.0.5, SQLitePCLRaw.provider.e_sqlite3@3.0.5
 
@@ -1954,9 +1909,9 @@ License for MS Open Tech
 // limitations under the License.
 ```
 
-### L40 - BSD-3-Clause - Copyright (C) Microsoft Corporation. All rights reserved.
+### L39 - BSD-3-Clause - Copyright (C) Microsoft Corporation. All rights reserved.
 
-Gilt für: Microsoft.Web.WebView2@1.0.4314.35
+Gilt für: Microsoft.Web.WebView2@1.0.4370.26
 
 ```text
 Copyright (C) Microsoft Corporation. All rights reserved.
@@ -1988,7 +1943,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### L41 - OFL-1.1 - Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+### L40 - OFL-1.1 - Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
 Gilt für: JetBrains Mono (Schrift)
 
@@ -2093,7 +2048,7 @@ Zusätzliche Hinweise zu Code Dritter innerhalb der Laufzeiten und Pakete, unver
 
 ### N01 - Hinweise zu Drittanbieter-Code in .NET Runtime (Microsoft.NETCore.App)
 
-Gilt für: Microsoft.Extensions.DependencyModel@11.0.0, .NET Runtime (Microsoft.NETCore.App)
+Gilt für: Microsoft.Extensions.DependencyModel@11.0.1, .NET Runtime (Microsoft.NETCore.App)
 
 ```text
 .NET Runtime uses third-party libraries or other resources that may be
@@ -2160,6 +2115,112 @@ Except as contained in this notice, the name of a copyright holder shall
 not be used in advertising or otherwise to promote the sale, use or other
 dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
+
+License notice for ICU
+-------------------------------
+
+https://github.com/dotnet/icu/blob/c6131fd7b7cebcef44c17f381b2fe325cb331964/icu/icu4c/LICENSE
+
+For the main ICU license, see "License notice for Unicode data" above.
+
+Third-Party Software Licenses
+
+This section contains third-party software notices and/or additional
+terms for licensed third-party software components included within ICU
+libraries.
+
+----------------------------------------------------------------------
+
+ICU License - ICU 1.8.1 to ICU 57.1
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright (c) 1995-2016 International Business Machines Corporation and others
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, and/or sell copies of the Software, and to permit persons
+to whom the Software is furnished to do so, provided that the above
+copyright notice(s) and this permission notice appear in all copies of
+the Software and that both the above copyright notice(s) and this
+permission notice appear in supporting documentation.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF THIRD PARTY RIGHTS. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+HOLDERS INCLUDED IN THIS NOTICE BE LIABLE FOR ANY CLAIM, OR ANY
+SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES, OR ANY DAMAGES WHATSOEVER
+RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF
+CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder
+shall not be used in advertising or otherwise to promote the sale, use
+or other dealings in this Software without prior written authorization
+of the copyright holder.
+
+All trademarks and registered trademarks mentioned herein are the
+property of their respective owners.
+
+----------------------------------------------------------------------
+
+Time Zone Database
+
+  ICU uses the public domain data and code derived from Time Zone
+Database for its time zone support. The ownership of the TZ database
+is explained in BCP 175: Procedure for Maintaining the Time Zone
+Database section 7.
+
+ # 7.  Database Ownership
+ #
+ #    The TZ database itself is not an IETF Contribution or an IETF
+ #    document.  Rather it is a pre-existing and regularly updated work
+ #    that is in the public domain, and is intended to remain in the
+ #    public domain.  Therefore, BCPs 78 [RFC5378] and 79 [RFC3979] do
+ #    not apply to the TZ Database or contributions that individuals make
+ #    to it.  Should any claims be made and substantiated against the TZ
+ #    Database, the organization that is providing the IANA
+ #    Considerations defined in this RFC, under the memorandum of
+ #    understanding with the IETF, currently ICANN, may act in accordance
+ #    with all competent court orders.  No ownership claims will be made
+ #    by ICANN or the IETF Trust on the database or the code.  Any person
+ #    making a contribution to the database or code waives all rights to
+ #    future claims in that contribution or in the TZ Database.
+
+----------------------------------------------------------------------
+
+Google double-conversion
+
+Copyright 2006-2011, the V8 project authors. All rights reserved.
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above
+      copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided
+      with the distribution.
+    * Neither the name of Google Inc. nor the names of its
+      contributors may be used to endorse or promote products derived
+      from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 License notice for zlib-ng
 -----------------------
@@ -3235,7 +3296,7 @@ Algorithms", Cassio Neri and Lorenz Schneider. https://arxiv.org/pdf/2102.06959.
 License notice for amd/aocl-libm-ose
 -------------------------------
 
-Copyright (C) 2008-2020 Advanced Micro Devices, Inc. All rights reserved.
+Copyright (C) 2008-2022 Advanced Micro Devices, Inc. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:

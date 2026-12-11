@@ -8,7 +8,7 @@ import { ACHIEVEMENT_VISIBLE_MS } from '../utils/animationQueue'
 import { useUnlockStamp } from '../utils/unlockStamp'
 import { PopupCountdown } from './PopupCountdown'
 import { TierTrophy } from './platinum/TierTrophy'
-import { TrophyGlyph } from './trophies/TrophyGlyph'
+import { POPUP_ICON_IMG_PROPS, TrophyGlyph, useIconFailure } from './trophies/TrophyGlyph'
 import '../styles/popup.css'
 
 interface TrophyNotificationProps {
@@ -163,6 +163,7 @@ export function TrophyCard({ achievement, fluid = false, animated = true, countd
   const fmt = useFormat()
   const stamp = useUnlockStamp()(achievement)
   const reduce = useReducedMotion() ?? false
+  const icon = useIconFailure(achievement.iconUrl)
   const tier: RarityTier = achievement.rarityTier in TROPHY_TIER_COLORS ? achievement.rarityTier : 'Gold'
   const shiny = tier === 'Gold' || tier === 'Platinum'
   const percent =
@@ -201,15 +202,16 @@ export function TrophyCard({ achievement, fluid = false, animated = true, countd
         />
       </div>
 
-      {achievement.iconUrl ? (
+      {achievement.iconUrl && !icon.failed ? (
         <motion.img
           src={achievement.iconUrl}
-          alt={achievement.displayName}
+          {...POPUP_ICON_IMG_PROPS}
+          onError={icon.onError}
           className="pv-popup-icon"
           {...line(0.3)}
         />
       ) : (
-        // A trophy of a game added by hand has no icon file: the tier glyph takes its place and its size
+        // No icon file (a game added by hand) or one that did not load: the tier glyph takes its place and its size
         <motion.span className="inline-flex flex-none" {...line(0.3)}>
           <TrophyGlyph tier={tier} className="pv-popup-icon" />
         </motion.span>

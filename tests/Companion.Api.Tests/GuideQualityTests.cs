@@ -61,8 +61,13 @@ public sealed class GuideQualityTests
         {
             prompts["lore " + part.Title] = AiGuideGeneratorService.BuildLorePrompt(context, part);
         }
-        return prompts;
+        // Prompt blocks are raw string literals and keep the line endings of the source file (CRLF in a Windows checkout), while the batch and one-shot
+        // prompts are normalised to LF on purpose - so all comparisons here are made on LF text.
+        return prompts.ToDictionary(p => p.Key, p => Lf(p.Value));
     }
+
+    /// <summary>Line endings of a prompt block are not part of what these tests check.</summary>
+    private static string Lf(string text) => text.Replace("\r\n", "\n");
 
     public static TheoryData<string> BothLanguages => [Lang.German, Lang.English];
 
@@ -74,9 +79,9 @@ public sealed class GuideQualityTests
     {
         var blocks = new Dictionary<string, string>
         {
-            ["language rule"] = AiGuideGeneratorService.LanguageRules(language),
-            ["source hints"] = AiGuideGeneratorService.SourceHints(language),
-            ["side quest rule"] = AiGuideGeneratorService.SideQuestRule(language),
+            ["language rule"] = Lf(AiGuideGeneratorService.LanguageRules(language)),
+            ["source hints"] = Lf(AiGuideGeneratorService.SourceHints(language)),
+            ["side quest rule"] = Lf(AiGuideGeneratorService.SideQuestRule(language)),
         };
         foreach (var (name, prompt) in ContentPrompts(language))
         {
@@ -133,7 +138,7 @@ public sealed class GuideQualityTests
     public void Every_content_prompt_looks_for_a_wiki_of_the_game_first_with_its_guardrails(string language, string first, string second, string languagePath,
         string noInvention, string skipSilently, string crossCheck, string ownWords, string sources)
     {
-        var rule = AiGuideGeneratorService.GameWikiRule(language);
+        var rule = Lf(AiGuideGeneratorService.GameWikiRule(language));
         foreach (var expected in new[] { first, languagePath, noInvention, skipSilently, crossCheck, ownWords, sources, "ffresonance.wiki", "Fandom" })
         {
             Assert.Contains(expected, rule);
@@ -206,7 +211,7 @@ public sealed class GuideQualityTests
             AiGuideGeneratorService.WalkthroughStructure(language), AiGuideGeneratorService.WalkthroughReadingRules(language),
             AiGuideGeneratorService.BossRules(language), AiGuideGeneratorService.AcquisitionRules(language), AiGuideGeneratorService.BossBlock(language),
             AiGuideGeneratorService.SourcesBlock(language),
-        };
+        }.Select(Lf).ToArray();
         foreach (var name in new[] { "walkthrough part", "walkthrough single", "manual walkthrough", "batch" })
         {
             Assert.All(required, block => Assert.True(prompts[name].Contains(block, StringComparison.Ordinal), $"The {name} prompt ({language}) lacks a walkthrough block."));
@@ -225,12 +230,12 @@ public sealed class GuideQualityTests
         var prompts = ContentPrompts(language);
         foreach (var name in new[] { "chapter", "manual chapter", "batch" })
         {
-            Assert.Contains(AiGuideGeneratorService.BossBlock(language), prompts[name]);
-            Assert.Contains(AiGuideGeneratorService.BossRules(language), prompts[name]);
-            Assert.Contains(AiGuideGeneratorService.AcquisitionRules(language), prompts[name]);
-            Assert.Contains(AiGuideGeneratorService.SourcesBlock(language), prompts[name]);
+            Assert.Contains(Lf(AiGuideGeneratorService.BossBlock(language)), prompts[name]);
+            Assert.Contains(Lf(AiGuideGeneratorService.BossRules(language)), prompts[name]);
+            Assert.Contains(Lf(AiGuideGeneratorService.AcquisitionRules(language)), prompts[name]);
+            Assert.Contains(Lf(AiGuideGeneratorService.SourcesBlock(language)), prompts[name]);
         }
-        Assert.Contains(AiGuideGeneratorService.AcquisitionTipRule(language), prompts["achievement tips"]);
+        Assert.Contains(Lf(AiGuideGeneratorService.AcquisitionTipRule(language)), prompts["achievement tips"]);
     }
 
     [Fact]

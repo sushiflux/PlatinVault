@@ -33,7 +33,7 @@ interface CopyErrorButtonProps {
 export function CopyErrorButton({ report, className = '', inactive = false, color = 'var(--text-secondary)', variant = 'inline', language, label }: CopyErrorButtonProps) {
   const { t: translate } = useTranslation('errors')
   // A fixed language (status pages are always English) is passed per call; without one the interface language decides
-  const t = ((key: string, options?: object) => translate(key as never, { ...options, lng: language } as never)) as typeof translate
+  const t = ((key: string, options?: object) => translate(key as never, { ...options, lng: language } as never)) as unknown as typeof translate
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle')
   const timer = useRef<number | undefined>(undefined)
 

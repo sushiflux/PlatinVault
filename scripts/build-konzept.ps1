@@ -8,10 +8,10 @@
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'dev-common.ps1')
 
-$image = 'mcr.microsoft.com/playwright:v1.64.1-noble'
+$image = 'mcr.microsoft.com/playwright:v1.66.0-noble'
 $repo = $RootDir -replace '\\', '/'
 $logo = '/repo/frontend/public/favicon.svg'
-$inner = 'mkdir -p /tmp/kp && cd /tmp/kp && npm init -y >/dev/null 2>&1 && npm i --no-audit --no-fund marked@16 playwright@1.64.1 @fontsource/inter@5 @fontsource/jetbrains-mono@5 >/dev/null 2>&1 && cp /repo/scripts/konzept-pdf.mjs /tmp/kp/' +
+$inner = 'mkdir -p /tmp/kp && cd /tmp/kp && npm init -y >/dev/null 2>&1 && npm i --no-audit --no-fund marked@16 playwright@1.66.0 @fontsource/inter@5 @fontsource/jetbrains-mono@5 >/dev/null 2>&1 && cp /repo/scripts/konzept-pdf.mjs /tmp/kp/' +
     " && node /tmp/kp/konzept-pdf.mjs /repo/docs/handbuch/de/HANDBUCH.md /repo/docs/handbuch/de/PlatinVault-Handbuch.pdf $logo" +
     " && node /tmp/kp/konzept-pdf.mjs /repo/docs/handbuch/en/HANDBOOK.md /repo/docs/handbuch/en/PlatinVault-Handbook.pdf $logo"
 $withConcept = Test-Path -LiteralPath (Join-Path $RootDir 'intern\Konzept.md')
