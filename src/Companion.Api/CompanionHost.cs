@@ -243,7 +243,8 @@ public static class CompanionHost
         app.UseHostGuard();
 
         app.UseDefaultFiles();
-        app.UseStaticFiles();
+        // Cache headers: index.html and the fallback revalidate every time, hashed /assets/ stay cached (see StaticAssetCaching)
+        app.UseStaticFiles(StaticAssetCaching.Options);
         // Language of the request (Accept-Language, else the stored app language) - before everything that produces texts
         app.UseRequestLanguage();
         // Where CORS sits in the usual order (after forwarded headers, before the rate limiter): only the app's own origin may use the
@@ -308,7 +309,7 @@ public static class CompanionHost
         app.MapCompanionApi();
 
         // SPA fallback for React client-side routes
-        app.MapFallbackToFile("index.html");
+        app.MapFallbackToFile("index.html", StaticAssetCaching.Options);
 
         return app;
     }

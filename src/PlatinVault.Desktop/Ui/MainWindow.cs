@@ -221,6 +221,12 @@ internal sealed partial class MainWindow : ChromeWindow
         };
         core.ProcessFailed += (_, e) => DesktopLog.Warn($"WebView2-Prozess {e.ProcessFailedKind} ({e.Reason}) - Fenster lädt neu.");
 
+        // The profile outlives updates and an older server sent index.html without Cache-Control, so a copy of the previous page and its
+        // bundle may still count as fresh. Start every run with an empty HTTP cache (all of it is served from this PC anyway); the
+        // overlay shares this profile and loads after this point. Cookies, local storage and the Steam sign-in stay.
+        try { await core.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.DiskCache); }
+        catch (Exception ex) when (ex is COMException or InvalidOperationException) { DesktopLog.Warn($"WebView2-Zwischenspeicher nicht geleert: {ex.Message}"); }
+
         var loaded = new TaskCompletionSource();
         core.NavigationCompleted += (_, _) => loaded.TrySetResult();
         core.Navigate(baseUri.ToString());

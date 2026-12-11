@@ -33,12 +33,14 @@ internal sealed class TestServer : IAsyncDisposable
 
     public IServiceProvider Services => _app.Services;
 
-    public static async Task<TestServer> StartAsync(IDesktopHost? desktop, Action<WebApplicationBuilder>? configure = null)
+    /// <param name="webRoot">Folder served as the built UI (null: the default wwwroot next to the test binaries).</param>
+    public static async Task<TestServer> StartAsync(IDesktopHost? desktop, Action<WebApplicationBuilder>? configure = null, string? webRoot = null)
     {
         var folder = Path.Combine(Path.GetTempPath(), "pv-apitest-" + Guid.NewGuid().ToString("N")[..10]);
         Directory.CreateDirectory(folder);
         var builder = CompanionHost.CreateBuilder(new CompanionHostOptions
         {
+            WebRootPath = webRoot,
             EnvironmentName = "Production",
             ConfigureBuilder = b =>
             {

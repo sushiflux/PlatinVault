@@ -211,6 +211,9 @@ jobs:
       - name: Image bauen und pushen
         if: steps.version.outputs.builds_unraid == 'true'
         uses: docker/build-push-action@v7
+        # The build metadata printed to the log would otherwise carry minimal provenance with the GitHub event (pusher's e-mail)
+        env:
+          BUILDX_METADATA_PROVENANCE: disabled
         with:
           context: .
           file: Dockerfile

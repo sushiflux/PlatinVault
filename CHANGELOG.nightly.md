@@ -7,6 +7,14 @@
 <a name="english"></a>
 ## English
 
+## v2026.12.32.0.311 (α)
+
+### Live, Pop-ups & Statistics
+- 🔧 **Fix:** For newer games the pop-up and the trophy list show a trophy's picture again, also right after it is unlocked.
+
+### Windows App
+- 🔧 **Fix:** After an update the window and the overlay show the new version right away instead of an old, stored interface.
+
 ## v2026.12.31.0.8 (α)
 
 ### Live, Pop-ups & Statistics
@@ -205,6 +213,14 @@
 
 <a name="deutsch"></a>
 ## Deutsch
+
+## v2026.12.32.0.311 (α)
+
+### Live, Popups & Statistiken
+- 🔧 **Behoben:** Bei neueren Spielen zeigen das Popup und die Trophäenliste das Bild einer Trophäe wieder, auch direkt nach dem Freischalten.
+
+### Windows-Programm
+- 🔧 **Behoben:** Nach einem Update zeigen Fenster und Overlay sofort die neue Version statt einer zwischengespeicherten alten Oberfläche.
 
 ## v2026.12.31.0.8 (α)
 

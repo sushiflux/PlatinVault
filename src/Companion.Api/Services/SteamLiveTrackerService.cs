@@ -623,6 +623,7 @@ public sealed partial class SteamLiveTrackerService(
 
         if (achievements is { Count: > 0 })
         {
+            achievements = NormalizeIconHosts(achievements);
             lock (_stateLock)
             {
                 _remoteCache[cacheKey] = (achievements, DateTime.UtcNow);
@@ -632,6 +633,20 @@ public sealed partial class SteamLiveTrackerService(
 
         return achievements;
     }
+
+    /// <summary>
+    /// The remote lists carry full icon URLs, which can still name a Steam CDN host that has stopped serving newer games (404, so the
+    /// popup image breaks). Rewrites them to the current host; the lists are only held in memory, so this covers every stored value.
+    /// </summary>
+    internal static List<LiveAchievementItemDto> NormalizeIconHosts(List<LiveAchievementItemDto> items) =>
+        items.Select(item =>
+        {
+            var icon = SteamAchievementIcons.Normalize(item.IconUrl);
+            var gray = SteamAchievementIcons.Normalize(item.IconGrayUrl);
+            return ReferenceEquals(icon, item.IconUrl) && ReferenceEquals(gray, item.IconGrayUrl)
+                ? item
+                : item with { IconUrl = icon, IconGrayUrl = gray };
+        }).ToList();
 
     private static LiveGameAchievementsDto EmptyAchievements(string uiLanguage)
     {

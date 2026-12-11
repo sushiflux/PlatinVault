@@ -358,11 +358,9 @@ public sealed class SteamLocalStatsService
                             if (dispSpaceNode.Strings.TryGetValue("icon_gray", out var icg)) iconGrayFile = icg;
                         }
 
-                        var iconUrl = !string.IsNullOrEmpty(iconFile)
-                            ? $"https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{appId}/{iconFile}"
-                            : string.Empty;
+                        var iconUrl = SteamAchievementIcons.Build(appId, iconFile);
                         var iconGrayUrl = !string.IsNullOrEmpty(iconGrayFile)
-                            ? $"https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{appId}/{iconGrayFile}"
+                            ? SteamAchievementIcons.Build(appId, iconGrayFile)
                             : iconUrl;
 
                         var achieved = false;
