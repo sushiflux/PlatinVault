@@ -497,8 +497,9 @@ function TrophyCell({ platinum, text, percent }: { platinum: boolean; text: stri
   )
 }
 
-// The trophy line of a card: label (gold trophy; "Platin" for a finished game) and the count on the right inside the padded text, and the thin
-// progress line on the card's bottom edge, edge to edge (.pv-bar-edge: out of the flow, the card clips it with its radius).
+// The trophy line of a card: label (gold trophy; "Platin" for a finished game), the count on the right, and the thin progress line below.
+// The line is the standard bar inside the padded content (not on the card edge: user decision 2026-12-13); a finished game's gold line
+// carries the platinum medal at its right end.
 // In the compact cards (150-250 px wide) the label is left to the icon and screen readers (the line and the count say the rest).
 function TileProgress({
   platinum,
@@ -526,7 +527,7 @@ function TileProgress({
         </span>
         <span className="pv-tile-prog-v">{text}</span>
       </div>
-      <ProgressBar className="pv-bar-edge" percent={value} label={t('card.trophyProgress')} overlay={platinum ? <PlatinumLineFx seed={seed} /> : undefined} />
+      <ProgressBar percent={value} label={t('card.trophyProgress')} overlay={platinum ? <PlatinumLineFx seed={seed} /> : undefined} />
     </div>
   )
 }

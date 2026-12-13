@@ -188,7 +188,7 @@ const stats = {
   // TierMeters
   tiers: {
     title: 'Trophäen nach Stufe',
-    subtitle: 'Die Stufe richtet sich nach der Seltenheit: Gold bis 20 %, Silber bis 60 %, Bronze darüber. Erfolge für ein abgeschlossenes Story-Kapitel sind immer Bronze. Platin gibt es für alle.',
+    subtitle: 'Die Stufe richtet sich nach der Seltenheit: Gold bis 15 %, Silber bis 60 %, Bronze darüber. Erfolge für ein abgeschlossenes Story-Kapitel sind immer Bronze. Platin gibt es für alle.',
     tableCaption: 'Trophäen nach Stufe',
     colTier: 'Stufe',
     colUnlocked: 'Freigeschaltet',
@@ -198,7 +198,7 @@ const stats = {
     silver: 'Silber',
     bronze: 'Bronze',
     rulePlatinum: 'Alle Trophäen des Spiels',
-    ruleGold: 'Höchstens 20 % der Spieler haben sie',
+    ruleGold: 'Höchstens 15 % der Spieler haben sie',
     ruleSilver: 'Höchstens 60 % der Spieler haben sie',
     ruleBronze: 'Von mehr als 60 % der Spieler erreicht – oder ein abgeschlossenes Kapitel',
     tipTitle: '{{tier}}-Trophäen',

@@ -473,7 +473,8 @@ test.describe('the active entries carry their line flush', () => {
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Progress bars (user decision 2026-12-13): every bar runs edge to edge - flush to the left and right edge of the tile, card, cell or column
-// it belongs to - and has square ends. A bar on a card lies on the card's bottom edge. Measured against the border box of its host (the line
+// it belongs to - and has square ends. The one exception: the bar of a game tile (overview, all games, the intro's example tile) is the
+// standard bar inside the tile content, see "game tile bars" below. A bar on a card lies on the card's bottom edge. Measured against the border box of its host (the line
 // reaches over the card's 1 px frame, the card clips it with its radius) or, for a bar between two hairlines, against the padding box.
 
 interface BarPair {
@@ -551,17 +552,6 @@ const nextIntroStep = async (page: Page) => {
 }
 
 const BAR_CASES: BarCase[] = [
-  { name: 'game tiles of the overview', path: '/', bar: '.pv-tile .pv-pbar', host: '.pv-tile', bottom: true, min: 2 },
-  { name: 'game tiles of all games', path: '/library', bar: '.pv-tile .pv-pbar', host: '.pv-tile', bottom: true, min: 2 },
-  {
-    name: 'game tile under the pointer (the frame shows)',
-    path: '/',
-    bar: '.pv-tile .pv-pbar',
-    host: '.pv-tile',
-    bottom: true,
-    min: 2,
-    act: (page) => page.locator('.pv-tile').nth(1).hover(),
-  },
   { name: 'header figure of the overview', path: '/', bar: '.pv-dfig .pv-pbar', host: '.pv-dfig', inset: 'padding', min: 1 },
   { name: 'trophy progress of the game page', path: '/games/game-2?tab=live', bar: '.pv-gbar-track', host: '.pv-gbar', min: 1 },
   { name: 'pins column', path: '/games/game-2?tab=live', bar: '.pv-gpins .pv-pin-bar', host: '.pv-pin', outer: '.pv-gpins', bottom: true, min: 2 },
@@ -587,7 +577,6 @@ const BAR_CASES: BarCase[] = [
   { name: 'statistics: tier meters', path: '/games/game-2?tab=stats', bar: '.pv-viz-meter', host: '.pv-viz-card', min: 3 },
   { name: 'statistics: games of the series', path: '/games/game-2?tab=stats', bar: '.pv-viz-mini', host: '.pv-viz-tile', min: 2 },
   { name: 'intro tour, step 1: progress card', path: '/', intro: true, bar: '.pv-pbar', host: '.pv-bar-host', bottom: true, min: 1 },
-  { name: 'intro tour, step 2: example tile', path: '/', intro: true, bar: '.pv-pbar', host: '.pv-bar-host', bottom: true, min: 1, act: nextIntroStep },
 ]
 
 for (const look of LOOKS) {
@@ -616,7 +605,49 @@ for (const look of LOOKS) {
       })
     }
 
-    test('the gold line of a finished tile lies on the bottom edge, edge to edge, and its medal stays inside the tile', async ({ browser }) => {
+  })
+}
+
+// Game tile bars (user decision 2026-12-13, replaces the edge-to-edge bar of the same day): the bar of a game tile is the standard bar
+// inside the padded tile content, under the figures - not on the tile's edge. At 100 % the gold line carries the platinum medal, which
+// overhangs the line's right end. Classic keeps its rounded ends.
+interface TileBarCase {
+  name: string
+  path: string
+  host: string
+  intro?: boolean
+  act?: (page: Page) => Promise<void>
+}
+
+const TILE_BAR_CASES: TileBarCase[] = [
+  { name: 'game tiles of the overview', path: '/', host: '.pv-tile' },
+  { name: 'game tiles of all games', path: '/library', host: '.pv-tile' },
+  { name: 'game tile under the pointer', path: '/', host: '.pv-tile', act: (page) => page.locator('.pv-tile').nth(1).hover() },
+  { name: 'intro tour, step 2: example tile', path: '/', host: '[class*="max-w-[16.5rem]"]', intro: true, act: nextIntroStep },
+]
+
+for (const look of LOOKS) {
+  test.describe(`game tile bars sit inside the tile (${look.design} / ${look.theme})`, () => {
+    for (const c of TILE_BAR_CASES) {
+      test(`${c.name}: inset from the sides and the bottom edge`, async ({ browser }) => {
+        const { context, page } = await openApp(browser, look, c.path, c.intro ?? false)
+        if (!c.intro) await page.waitForLoadState('networkidle')
+        if (c.act) await c.act(page)
+        const pairs = await settledBars(page, { bar: '.pv-pbar', host: c.host, outer: null })
+        const tilePairs = c.intro ? pairs : pairs.filter((p) => p.host.right - p.host.left > 0)
+        expect(tilePairs.length, 'no tile bar found').toBeGreaterThanOrEqual(1)
+        for (const { bar, host, radii } of tilePairs) {
+          // Inside the content padding (>= 8 px on both sides), clear of the bottom edge (the figures and the padding lie below/around)
+          expect(bar.left - host.left, 'left gap to the tile edge').toBeGreaterThanOrEqual(8)
+          expect(host.right - bar.right, 'right gap to the tile edge').toBeGreaterThanOrEqual(8)
+          expect(host.bottom - bar.bottom, 'gap to the bottom edge').toBeGreaterThanOrEqual(4)
+          if (look.design === 'classic') expect(radii.some((r) => r !== '0px' && r !== ''), 'classic ends are rounded').toBe(true)
+        }
+        await context.close()
+      })
+    }
+
+    test('the gold line of a finished tile sits in the content and its medal overhangs the line end', async ({ browser }) => {
       const { context, page } = await openApp(browser, look, '/')
       await page.waitForLoadState('networkidle')
       const measure = () =>
@@ -638,15 +669,22 @@ for (const look of LOOKS) {
       await page.waitForTimeout(600)
       m = await measure()
       const { tile, line, medal, goldRadius } = m!
-      expect(Math.abs(line.left - tile.left)).toBeLessThan(EPS)
-      expect(Math.abs(line.right - tile.right)).toBeLessThan(EPS)
-      expect(Math.abs(line.bottom - tile.bottom)).toBeLessThan(EPS)
-      expect(goldRadius).toBe('0px')
-      // The rosette is not cut by the card's edge: it lies completely inside the tile, on the line
-      expect(medal.left).toBeGreaterThanOrEqual(tile.left)
-      expect(medal.right).toBeLessThanOrEqual(tile.right + EPS)
+      expect(line.left - tile.left).toBeGreaterThanOrEqual(8)
+      expect(tile.right - line.right).toBeGreaterThanOrEqual(8)
+      expect(tile.bottom - line.bottom).toBeGreaterThanOrEqual(4)
+      if (look.design === 'classic') expect(goldRadius).not.toBe('0px')
+      // The rosette is centred on the line's right end: half of it overhangs, and it is not cut by the tile
+      expect(medal.right).toBeGreaterThan(line.right)
+      expect(medal.left).toBeLessThan(line.right)
+      expect(medal.right).toBeLessThanOrEqual(tile.right)
       expect(medal.bottom).toBeLessThanOrEqual(tile.bottom + EPS)
-      expect(medal.top).toBeGreaterThan(tile.top)
+      // Review pictures (-Shots): a finished tile and a partial one
+      const dir = process.env.PV_E2E_SHOTS
+      if (dir) {
+        const tag = process.env.PV_E2E_SHOT_TAG ?? 'shot'
+        await page.locator('.pv-tile[data-platin="true"]').first().screenshot({ path: `${dir}/${tag}-tile-platinum-${look.design}-${look.theme}.png` })
+        await page.locator('.pv-tile:not([data-platin="true"])').first().screenshot({ path: `${dir}/${tag}-tile-partial-${look.design}-${look.theme}.png` })
+      }
       await context.close()
     })
   })

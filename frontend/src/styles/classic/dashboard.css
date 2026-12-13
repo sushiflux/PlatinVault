@@ -689,3 +689,26 @@
 :root[data-design='classic'] .pv-platform-badge-pos .pv-platform-badge {
   box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.55);
 }
+
+/* The progress line of a game tile (overview and library) is the standard bar inside the tile content (user decision 2026-12-13; .pv-pbar-round = the intro's example tile): rounded
+   ends, the 1 px frame all round and the rounded gold line, unlike the edge-to-edge lines elsewhere. */
+:root[data-design='classic'] :is(.pv-tile-prog .pv-pbar, .pv-pbar.pv-pbar-round) .progress-bar-track {
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+:root[data-design='classic'] :is(.pv-tile-prog .pv-pbar, .pv-pbar.pv-pbar-round) .progress-bar-fill {
+  border-radius: 999px;
+}
+
+:root[data-design='classic'] :is(.pv-tile-prog .pv-pbar, .pv-pbar.pv-pbar-round)[data-complete] .progress-bar-track {
+  box-shadow: 0 0 0 1px var(--accent-gold), 0 0 10px -2px rgba(217, 140, 6, 0.5);
+}
+
+:root[data-design='classic'][data-theme='dark'] :is(.pv-tile-prog .pv-pbar, .pv-pbar.pv-pbar-round)[data-complete] .progress-bar-track {
+  box-shadow: 0 0 0 1px var(--accent-gold), 0 0 10px -2px rgba(252, 200, 60, 0.45);
+}
+
+:root[data-design='classic'] .pv-tile-prog .pv-plat-line-gold {
+  border-radius: 999px;
+}

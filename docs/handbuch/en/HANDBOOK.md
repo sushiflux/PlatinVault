@@ -611,7 +611,7 @@ scale with five steps applies:
 (The app shows these names in the language you chose.)
 
 The **colour** of a trophy (gold, silver, bronze) follows the same share, but with its own limits: **gold** is held by at
-most 20 % of players, **silver** by at most 60 %, **bronze** by more than 60 %. **Platinum** is what you get when you own
+most 15 % of players, **silver** by at most 60 %, **bronze** by more than 60 %. **Platinum** is what you get when you own
 every trophy of a game. Story chapters are an exception: achievements earned by completing a numbered story chapter (e.g. "Complete Chapter 5") always count as Bronze, however rare they are worldwide. The rarity label (e.g. "Ultra rare") still shows the real worldwide share. Collection achievements like "Complete all chapters on Hard" are not affected. If Steam provides no share for a trophy, PlatinVault names no rarity step for it and leaves it out of
 the statistics.
 

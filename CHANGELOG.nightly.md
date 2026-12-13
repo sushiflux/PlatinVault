@@ -7,6 +7,14 @@
 <a name="english"></a>
 ## English
 
+## v2026.12.34.0.181 (α)
+
+### Overview & Games
+- 🔄 **Change:** The progress bar on game tiles sits inside the tile again, under the figures, with the platinum medal at its end – not on the tile's edge.
+
+### Live, Pop-ups & Statistics
+- 🔄 **Change:** Gold now goes to trophies that at most 15 % of players have (20 % in the last nightly). Silver stays up to 60 %, Bronze above that.
+
 ## v2026.12.33.0.3217 (α)
 
 ### Overview & Games
@@ -228,6 +236,14 @@
 
 <a name="deutsch"></a>
 ## Deutsch
+
+## v2026.12.34.0.181 (α)
+
+### Übersicht & Spiele
+- 🔄 **Geändert:** Der Fortschrittsbalken auf den Spielkacheln sitzt wieder innerhalb der Kachel, unter den Zahlen, mit der Platin-Medaille an seinem Ende – nicht mehr auf der Kachelkante.
+
+### Live, Popups & Statistiken
+- 🔄 **Geändert:** Gold gibt es jetzt für Trophäen, die höchstens 15 % der Spieler haben (im letzten Nightly 20 %). Silber bleibt bis 60 %, Bronze darüber.
 
 ## v2026.12.33.0.3217 (α)
 

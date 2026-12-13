@@ -36,24 +36,6 @@
   background: linear-gradient(90deg, var(--pv-plat-gold-edge), var(--pv-plat-gold-mid) 30%, var(--pv-plat-gold-shine) 50%, var(--pv-plat-gold-mid) 70%, var(--pv-plat-gold-edge));
 }
 
-/* The line on the bottom edge of its card (.pv-bar-edge, base.css; the finished tiles): it lies flush on the edge itself and runs edge to
-   edge. The rosette stands on it inside the card, a little in from the corner, instead of overhanging the line's end (the card clips
-   everything beyond its edge), and the twinkles are lifted so the edge does not cut them. */
-.pv-bar-edge .pv-plat-line {
-  inset-block-start: auto;
-  inset-block-end: 0;
-}
-
-.pv-bar-edge .pv-plat-medal {
-  inset-block: auto 0;
-  inset-inline-end: 0.625rem;
-  margin: 0;
-}
-
-.pv-bar-edge .pv-plat-twinkle {
-  translate: 0 -0.25rem;
-}
-
 /* The rosette at the right end of the line. --pv-medal-w is the medal width; the viewBox is 20 x 22 with the circle centre at (10, 9),
    so the circle centre lands on the line centre and half the width overhangs the line end. Large tile 18 px wide (circle 14.4 px,
    tails 11.7 px below the line centre), compact 16, very compact 14. It stays inside the 16 / 12 / 10 px side padding and the

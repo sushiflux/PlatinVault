@@ -637,7 +637,7 @@ Trophäen-Popup trägt – gilt dieselbe Skala mit fünf Stufen:
 - **Häufig:** ab 50 %
 
 Die **Farbe** einer Trophäe (Gold, Silber, Bronze) richtet sich nach demselben Anteil, aber mit eigenen Grenzen: **Gold**
-haben höchstens 20 % der Spieler, **Silber** höchstens 60 %, **Bronze** mehr als 60 %. **Platin** bekommst du, wenn du alle
+haben höchstens 15 % der Spieler, **Silber** höchstens 60 %, **Bronze** mehr als 60 %. **Platin** bekommst du, wenn du alle
 Trophäen eines Spiels hast. Eine Ausnahme gibt es bei Story-Kapiteln: Erfolge, die man durch das Abschließen eines nummerierten Story-Kapitels erhält (z. B. „Schließe Kapitel 5 ab.“), zählen immer als Bronze – unabhängig davon, wie selten sie weltweit sind. Die Seltenheitsangabe (z. B. „Extrem selten“) zeigt weiterhin den echten weltweiten Anteil. Sammel-Erfolge wie „Schließe alle Kapitel auf Schwer ab“ sind davon nicht betroffen. Liefert Steam für eine Trophäe keinen Anteil, nennt PlatinVault dafür keine Seltenheitsstufe und
 rechnet sie in den Statistiken nicht mit.
 

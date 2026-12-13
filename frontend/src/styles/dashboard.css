@@ -680,9 +680,6 @@
 .pv-tile-prog {
   margin-block-start: auto;
   padding-block-start: 0.25rem;
-  /* The room the line used to take (6 px gap + 3 px line): the line itself now lies on the card's bottom edge (out of the flow), so the
-     card keeps its height and the platinum medal at the line's end has room above the edge */
-  padding-block-end: 0.5625rem;
 }
 
 .pv-tile-prog-row {
@@ -690,6 +687,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  margin-block-end: 0.375rem;
   /* 14 px: with Inter "Trophäen" + "111 / 229 (48 %)" must fit the 220 px of a large tile without cutting the label */
   font-size: 0.875rem;
 }

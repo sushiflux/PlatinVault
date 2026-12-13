@@ -79,7 +79,8 @@ public sealed class ChapterCompletionTests
 
     [Theory]
     [InlineData(2.0, "Gold")]
-    [InlineData(20.0, "Gold")]
+    [InlineData(15.0, "Gold")]
+    [InlineData(20.0, "Silver")]
     [InlineData(30.0, "Silver")]
     [InlineData(60.0, "Silver")]
     [InlineData(80.0, "Bronze")]

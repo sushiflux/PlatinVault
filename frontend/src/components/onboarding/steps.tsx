@@ -201,7 +201,7 @@ function AddGamesVisual() {
 
       <Reveal i={2}>
         <div
-          className="pv-bar-host mx-auto w-full max-w-[16.5rem]"
+          className="mx-auto w-full max-w-[16.5rem] overflow-hidden"
           style={{
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
@@ -248,7 +248,7 @@ function AddGamesVisual() {
                 <span style={{ color: 'var(--text-secondary)' }}>{t('steps.games.visual.progress')}</span>
                 <span style={{ color: 'var(--accent-emerald)' }}>{t('steps.games.visual.progressValue')}</span>
               </div>
-              <ProgressBar className="pv-bar-edge" percent={30} label={t('steps.games.visual.progress')} />
+              <ProgressBar className="pv-pbar-round" percent={30} label={t('steps.games.visual.progress')} />
             </div>
           </div>
         </div>

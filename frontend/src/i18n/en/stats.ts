@@ -179,7 +179,7 @@ const stats = {
 
   tiers: {
     title: 'Trophies by tier',
-    subtitle: 'The tier follows rarity: gold up to 20%, silver up to 60%, bronze above that. Achievements for completing a story chapter are always bronze. Platinum is for completing them all.',
+    subtitle: 'The tier follows rarity: gold up to 15%, silver up to 60%, bronze above that. Achievements for completing a story chapter are always bronze. Platinum is for completing them all.',
     tableCaption: 'Trophies by tier',
     colTier: 'Tier',
     colUnlocked: 'Unlocked',
@@ -189,7 +189,7 @@ const stats = {
     silver: 'Silver',
     bronze: 'Bronze',
     rulePlatinum: 'All trophies of the game',
-    ruleGold: 'At most 20% of players have them',
+    ruleGold: 'At most 15% of players have them',
     ruleSilver: 'At most 60% of players have them',
     ruleBronze: 'Earned by more than 60% of players – or for completing a chapter',
     tipTitle: '{{tier}} trophies',
