@@ -637,7 +637,7 @@ Trophäen-Popup trägt – gilt dieselbe Skala mit fünf Stufen:
 - **Häufig:** ab 50 %
 
 Die **Farbe** einer Trophäe (Gold, Silber, Bronze) richtet sich nach demselben Anteil, aber mit eigenen Grenzen: **Gold**
-haben höchstens 10 % der Spieler, **Silber** höchstens 50 %, **Bronze** mehr als 50 %. **Platin** bekommst du, wenn du alle
+haben höchstens 20 % der Spieler, **Silber** höchstens 60 %, **Bronze** mehr als 60 %. **Platin** bekommst du, wenn du alle
 Trophäen eines Spiels hast. Eine Ausnahme gibt es bei Story-Kapiteln: Erfolge, die man durch das Abschließen eines nummerierten Story-Kapitels erhält (z. B. „Schließe Kapitel 5 ab.“), zählen immer als Bronze – unabhängig davon, wie selten sie weltweit sind. Die Seltenheitsangabe (z. B. „Extrem selten“) zeigt weiterhin den echten weltweiten Anteil. Sammel-Erfolge wie „Schließe alle Kapitel auf Schwer ab“ sind davon nicht betroffen. Liefert Steam für eine Trophäe keinen Anteil, nennt PlatinVault dafür keine Seltenheitsstufe und
 rechnet sie in den Statistiken nicht mit.
 
@@ -794,9 +794,9 @@ Im Reiter **Live & Sound** der Einstellungen:
   neuen Trophäe: großer Pokal in der Farbe der Stufe, Name, Beschreibung, Seltenheit und Spiel – im Quer- wie im Hochformat. Ein Klick
   irgendwo oder die Taste Esc beendet das Popup früher; danach geht es mit der nächsten Trophäe weiter.
 - **Anzeigedauer der Trophäen-Popups:** Ein Schieberegler unter den Positionen. Er bestimmt, wie lange ein neuer Erfolg auf dem Bildschirm bleibt: ganze Sekunden von 2 bis 10, Standard 5. Das gilt für die Karte, das Vollbild-Popup, die Proben und das Overlay über dem Spiel. Das Vollbild-Popup schließt früher, wenn du klickst oder Esc drückst. Der Platin-Moment behält seine eigene Länge.
-- **Zeitbalken und Freischaltzeit:** Am Rand der Karte und des Vollbild-Popups läuft ein dünner Balken in der Farbe der Trophäenstufe von voll
-  auf leer. Er zeigt, wie lange das Popup noch stehen bleibt – auch im Overlay über dem Spiel. Ist in Windows „reduzierte Bewegung“ aktiv,
-  gleitet er nicht, sondern springt einmal pro Sekunde. Außerdem steht im Popup, **wann** du die Trophäe freigeschaltet hast (Datum und
+- **Countdown-Ring und Freischaltzeit:** Um den Pokal der Karte und des Vollbild-Popups liegt ein Ring in der Farbe der Trophäenstufe, der ab
+  12 Uhr im Uhrzeigersinn von voll auf leer abläuft. Er zeigt, wie lange das Popup noch stehen bleibt – auch im Overlay über dem Spiel. Eine
+  Zahl gibt es dazu nicht. Auch bei „reduzierter Bewegung“ in Windows läuft er weich ab. Außerdem steht im Popup, **wann** du die Trophäe freigeschaltet hast (Datum und
   Uhrzeit in der Sprache der App). Nennt Steam keine brauchbare Zeit, fehlt diese Zeile.
 - **Trophäen-Popup anzeigen:** **Nur in der App**, **Nur im Spiel** oder **Beides** (Standard). „Im Spiel“ heißt: als Overlay über dem
   Spiel – das gibt es nur im Windows-Programm (siehe 11.3). Im Browser und auf Unraid sind die beiden Spiel-Wahlen ausgegraut, dort

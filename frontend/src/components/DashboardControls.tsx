@@ -54,7 +54,7 @@ export function DashboardFigures({ mode, games, unlocked, total, percent, comple
             </Tooltip>
           )}
         </p>
-        <ProgressBar percent={percent} label={t('header.overall.progress')} />
+        <ProgressBar className="pv-bar-bleed" percent={percent} label={t('header.overall.progress')} />
       </div>
       <div className="pv-dfig">
         <p className="pv-dfig-v">

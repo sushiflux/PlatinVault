@@ -56,6 +56,7 @@ import { useAiSwitchNotice } from '../components/ai/useAiSwitchNotice'
 import { useAiProgress } from '../components/ai/useAiProgress'
 import { useAiStatus } from '../components/ai/useAiStatus'
 import { ErrorDetails } from '../components/ui/ErrorDetails'
+import { FitText } from '../components/ui/FitText'
 import { useConfirm } from '../components/ui/ConfirmDialog'
 import { GameBackButton } from '../components/GameBackButton'
 import { GameHeadStatus } from '../components/GameHeadStatus'
@@ -847,7 +848,8 @@ export function GameGuidePage() {
           <img src="/favicon.svg" alt="" className="pv-game-cover pv-game-cover--logo" />
         )}
         <div className="pv-game-titles">
-          <h1 className="pv-page-title">{game.title}</h1>
+          {/* The whole name, never cut or split: a longer word gets a smaller font (user rule 2026-12-13) */}
+          <FitText as="h1" className="pv-page-title" text={game.title} />
           {game.steamAppId ? <GameHeadStatus data={liveTrophies} /> : isManual ? <ManualHeadStatus game={game} list={manualTrophies.list} /> : null}
           {game.subtitle && <p className="pv-page-sub">{game.subtitle}</p>}
         </div>

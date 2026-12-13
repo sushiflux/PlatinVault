@@ -298,8 +298,11 @@
   background: var(--viz-1);
 }
 
-/* Meter row (trophy tiers): a straight 4 px line on a track; the fill takes the tier's own colour */
+/* Meter row (trophy tiers): a straight 4 px line on a track; the fill takes the tier's own colour. It runs from the left to the right
+   edge of its card (.pv-bar-bleed, base.css): the card's padding and its 1 px frame are taken back. */
 .pv-viz-meter {
+  --pv-bleed-s: calc(1.25rem + 1px);
+  --pv-bleed-e: calc(1.25rem + 1px);
   block-size: 4px;
   background: var(--viz-track);
 }
@@ -440,12 +443,16 @@
 }
 
 .pv-fig {
+  /* The padding the progress line takes back (.pv-bar-bleed, base.css): it runs across the whole column */
+  --pv-bleed-s: 1.5rem;
+  --pv-bleed-e: 1.5rem;
   min-inline-size: 0;
   padding: 0.5rem 1.5rem;
   border-inline-start: 1px solid var(--border-subtle);
 }
 
 .pv-fig:first-child {
+  --pv-bleed-s: 0px;
   padding-inline-start: 0;
   border-inline-start: 0;
 }
@@ -453,6 +460,8 @@
 /* Stacked (narrow) columns: a line above instead of beside */
 @container pv-stats (max-width: 29.99rem) {
   .pv-fig {
+    --pv-bleed-s: 0px;
+    --pv-bleed-e: 0px;
     padding-inline: 0;
     border-inline-start: 0;
     border-block-start: 1px solid var(--border-subtle);
@@ -497,9 +506,8 @@
   color: var(--viz-ink-2);
 }
 
-/* The shared thin progress line under the first figure */
+/* The shared thin progress line under the first figure: across the whole column */
 .pv-fig .pv-pbar {
-  max-inline-size: 14rem;
   margin-block-start: 0.5rem;
 }
 
@@ -536,6 +544,11 @@
 
 .pv-viz-series > * {
   scroll-snap-align: start;
+}
+
+/* The game's name under its cover: whole, in a box of two lines (components/ui/FitText.tsx) */
+.pv-viz-name {
+  color: var(--viz-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

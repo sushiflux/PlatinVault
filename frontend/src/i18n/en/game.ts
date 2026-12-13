@@ -420,7 +420,7 @@ const game = {
   },
 
   builder: {
-    title: 'Guide builder · {{game}}',
+    title: 'Guide builder',
     intro: 'The AI has analysed the game – suitable topics are ticked. Adjust them or start the research right away.',
     analysisFailed: 'Analysis failed: {{reason}}',
     researchFailed: 'Research failed: {{reason}}',

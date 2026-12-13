@@ -79,8 +79,9 @@ public sealed class ChapterCompletionTests
 
     [Theory]
     [InlineData(2.0, "Gold")]
-    [InlineData(10.0, "Gold")]
+    [InlineData(20.0, "Gold")]
     [InlineData(30.0, "Silver")]
+    [InlineData(60.0, "Silver")]
     [InlineData(80.0, "Bronze")]
     public void Without_a_chapter_text_the_tier_still_comes_from_the_share(double pct, string expected)
     {

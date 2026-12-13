@@ -7,14 +7,17 @@ interface ProgressBarProps {
   percent: number
   /** Accessible name; the visible numbers next to the bar usually carry the details. */
   label?: string
-  /** Layout hooks only (margins, flex); the look comes from styles/progress.css. */
+  /**
+   * Layout hooks only (margins, flex); the look comes from styles/progress.css. Every line runs edge to edge: pass `pv-bar-edge` (on the
+   * bottom edge of the card that clips it) or `pv-bar-bleed` (in the flow, across the padding of its column), both in styles/base.css.
+   */
   className?: string
   /** Purely decorative overlay (absolutely positioned, aria-hidden), e.g. the platinum effect of a dashboard tile. */
   overlay?: ReactNode
 }
 
 /**
- * The shared trophy progress line: thin, straight, square ends. The fill uses the progress colour and turns gold at 100 %
+ * The shared trophy progress line: thin, straight, square ends, edge to edge. The fill uses the progress colour and turns gold at 100 %
  * (data-complete), so a finished game is told apart by one gold line and nothing else. All the styling is in styles/progress.css.
  */
 export function ProgressBar({ percent, label, className, overlay }: ProgressBarProps) {

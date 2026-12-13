@@ -6,6 +6,7 @@ import { checkManualBlueprint, checkManualChapter, checkManualOneShotPlan, fetch
 import type { GameDetailDto, GuidePlanDto, GuidePlanTopicDto, ManualBlueprintCheckDto, ManualChapterCheckDto, ManualChapterSeed, ManualOneShotPlanDto } from '../../../api/types'
 import { describeError } from '../../../utils/apiErrorText'
 import { ErrorDetails } from '../../ui/ErrorDetails'
+import { GameTitleLine } from '../../ui/GameTitleLine'
 import { keyOf, TopicGroup, usePlanSelection } from '../PlanTopics'
 import { AnswerBox } from './AnswerBox'
 import { BatchChapters } from './BatchChapters'
@@ -232,7 +233,7 @@ export function ManualGuideDialog({ slug, gameTitle, language, chapter, chapters
           <div className="min-w-0">
             <h2 id="manual-guide-title" className="flex items-center gap-2 text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
               <IconClipboardText size={20} className="shrink-0" style={{ color: 'var(--accent-crystal)' }} aria-hidden="true" />
-              <span className="truncate">{single ? t('ai:manual.chapterTitle') : t('ai:manual.title')} · {gameTitle}</span>
+              <GameTitleLine label={single ? t('ai:manual.chapterTitle') : t('ai:manual.title')} game={gameTitle} />
             </h2>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               {single ? t('ai:manual.step.single') : fixed ? t('ai:manual.step.list') : step === 'oneshot' ? t('ai:manual.step.oneshot') : step === 'plan' ? t('ai:manual.step.plan') : fromOneShot ? t('ai:manual.step.oneshotChapters') : t('ai:manual.step.chapters')}

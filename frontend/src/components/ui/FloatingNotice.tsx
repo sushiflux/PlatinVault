@@ -101,8 +101,8 @@ export function FloatingNotice({ tone, title, message, details, actions, onClose
       exit={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
       transition={reduce ? { duration: 0.12 } : { type: 'spring', stiffness: 460, damping: 36, mass: 0.8 }}
     >
-      {/* The tone as a thin straight line at the left edge (inset from the rounded corners), never a thick border */}
-      <span aria-hidden="true" className="pv-fnotice__tone absolute start-0 inset-y-3 w-[3px]" style={{ background: `var(--accent-${accent})` }} />
+      {/* The tone as a thin straight line flush on the left edge over the full height (the notice clips it with its radius), never a thick border */}
+      <span aria-hidden="true" className="pv-fnotice__tone absolute start-0 inset-y-0 w-[3px]" style={{ background: `var(--accent-${accent})` }} />
       <div className="flex items-start gap-3 py-3 ps-4" style={{ paddingInlineEnd: onClose ? '3.25rem' : '0.875rem' }}>
         <Icon
           size={20}

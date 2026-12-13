@@ -7,6 +7,7 @@ import type { ManualLoreCheckDto, ManualLoreSavedDto } from '../../../api/client
 import { describeError } from '../../../utils/apiErrorText'
 import { useConfirm } from '../../ui/ConfirmDialog'
 import { ErrorDetails } from '../../ui/ErrorDetails'
+import { GameTitleLine } from '../../ui/GameTitleLine'
 import { AnswerBox } from './AnswerBox'
 import { PromptBox } from './PromptBox'
 import { clearStoredBatch, readStoredText, writeStoredText } from './batch'
@@ -110,7 +111,7 @@ export function ManualLoreDialog({ slug, gameTitle, replacing, onClose, onSaved 
           <div className="min-w-0">
             <h2 id="manual-lore-title" className="flex items-center gap-2 text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
               <IconBook size={20} className="shrink-0" style={{ color: 'var(--accent-crystal)' }} aria-hidden="true" />
-              <span className="min-w-0 break-words">{t('manual.lore.title')} · {gameTitle}</span>
+              <GameTitleLine label={t('manual.lore.title')} game={gameTitle} />
             </h2>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               {t('manual.lore.step')}

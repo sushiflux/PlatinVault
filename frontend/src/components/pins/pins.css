@@ -13,7 +13,10 @@
   position: relative;
   box-sizing: border-box;
   flex: 0 0 auto;
-  overflow: hidden;
+  /* Clips with the card's radius up to the outer edge of its frame (--pv-frame, 1 px in the dock, none in the column): the progress line
+     on the bottom edge (.pv-bar-edge, base.css) runs flush into the corners */
+  overflow: clip;
+  overflow-clip-margin: var(--pv-frame, 1px);
   background: var(--bg-surface);
   scroll-snap-align: start;
 }
@@ -22,7 +25,7 @@
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 0.625rem;
+  inset-block: 0;
   inline-size: 2px;
   background: var(--accent-emerald);
   pointer-events: none;
@@ -153,7 +156,7 @@
   white-space: nowrap;
 }
 
-/* The thin progress line: 3 px, square ends */
+/* The thin progress line: 3 px, square ends, on the bottom edge of the card from its left to its right edge (.pv-bar-edge, base.css) */
 .pv-pin-bar {
   display: block;
   block-size: 3px;
@@ -344,7 +347,9 @@
   inline-size: 19.5rem;
   /* As high as its entries, at most the visible page height: the list inside scrolls */
   max-block-size: calc(100dvh - var(--pv-header-h, 3.75rem) - 3rem - var(--pv-dock-h, 0px));
-  overflow: hidden;
+  /* Clips with the radius up to the outer edge of the 1 px frame (the list inside reaches over it) */
+  overflow: clip;
+  overflow-clip-margin: 1px;
   transition: inline-size 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   animation: pv-gpins-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
@@ -384,11 +389,14 @@
   flex: 1 1 auto;
   flex-direction: column;
   min-block-size: 0;
+  /* The rows reach over the column's 1 px frame, so their progress lines (and the accent line of a done one) run flush to its edge */
+  margin-inline: -1px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .pv-gpins-list > .pv-pin {
+  --pv-frame: 0px;
   inline-size: 100%;
   block-size: 4.5rem;
   border-block-start: 1px solid var(--border-subtle);

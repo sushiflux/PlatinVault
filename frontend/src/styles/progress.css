@@ -1,11 +1,19 @@
 /* The trophy progress line (components/ui/ProgressBar.tsx), variant "Kristall": a thin straight line, square ends, no gradient, no
    glints. The fill is the progress colour; a game at 100 % turns the line gold (the one gold line of a finished game).
-   --p (0..100) is the single input, set inline by the component. */
+   --p (0..100) is the single input, set inline by the component.
+   The line runs edge to edge: callers add .pv-bar-edge (on the bottom edge of the card that clips it) or .pv-bar-bleed (in the flow,
+   across the padding of its column), both in base.css. Square ends, no own radius. */
 .pv-pbar {
   --p: 0;
   position: relative;
   flex: 1;
   min-inline-size: 0;
+}
+
+/* Written with both classes: .pv-pbar sets position itself, and the order of the two stylesheets must not matter */
+.pv-pbar.pv-bar-edge {
+  position: absolute;
+  flex: none;
 }
 
 .progress-bar-track {

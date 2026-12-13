@@ -406,7 +406,8 @@ html[data-pv-overlay] body {
 .pv-segmented > .pv-seg-tip > button:is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true'])::after {
   content: '';
   position: absolute;
-  inset-inline: 0.625rem;
+  /* -1px: over the 1 px divider that frames every segment but the first (the first one's overshoot is clipped by the bar) */
+  inset-inline: -1px;
   inset-block-end: 0;
   block-size: 2px;
   background: var(--ind);
@@ -447,7 +448,7 @@ html[data-pv-overlay] body {
 .pv-segmented.pv-segmented--stack > :is(button, a):is([aria-pressed='true'], [aria-checked='true'], [aria-current='page'], [aria-current='true'], [aria-selected='true'])::after,
 .pv-segmented.pv-segmented--stack > .pv-seg-tip > button:is([aria-pressed='true'], [aria-checked='true'], [aria-selected='true'])::after {
   inset-inline: 0 auto;
-  inset-block: 0.5rem;
+  inset-block: 0;
   inline-size: 2px;
   block-size: auto;
 }
@@ -706,21 +707,56 @@ html.pv-vt-reflow::view-transition-new(root) {
   animation-duration: 0.18s;
 }
 
-/* Time bar of the trophy popups (components/PopupCountdown.tsx): glides smoothly from full to nothing in --pv-countdown, linear. */
+/* Countdown ring of the trophy popups (components/PopupCountdown.tsx): a ring around the trophy that depletes like a pie sweep, clockwise from
+   12 o'clock, gliding smoothly and linearly from full to nothing in --pv-countdown (reduced motion too). The SVG has no viewBox, so one user unit
+   is one CSS pixel and the geometry can use CSS lengths: --pv-ring-w is the stroke width, the circle's outer edge is the span's edge. */
+.pv-countdown-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.pv-countdown-backing,
+.pv-countdown-track,
+.pv-countdown-arc {
+  cx: 50%;
+  cy: 50%;
+  r: calc(50% - var(--pv-ring-w) / 2);
+  fill: none;
+  stroke-width: var(--pv-ring-w);
+}
+
+.pv-countdown-track {
+  stroke: var(--pv-ring-track, var(--track));
+}
+
+/* The optional dark rim under the ring: 0.4 stroke widths wider on each side */
+.pv-countdown-backing {
+  stroke: var(--pv-ring-backing);
+  stroke-width: calc(var(--pv-ring-w) * 1.8);
+}
+
+/* The path is drawn counter-clockwise from 12 o'clock (rotate -90deg, mirrored): a dash of the whole length that slides away (dashoffset 0 -> 1)
+   leaves the part ending at 12 o'clock, whose start edge therefore sweeps clockwise. Butt ends: a straight cut like every other line of the app. */
+.pv-countdown-arc {
+  stroke: var(--pv-ring-color);
+  stroke-linecap: butt;
+  stroke-dasharray: 1 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg) scaleY(-1);
+  animation: pv-popup-countdown var(--pv-countdown, 5s) linear both;
+}
+
 @keyframes pv-popup-countdown {
   from {
-    transform: scaleX(1);
+    stroke-dashoffset: 0;
   }
 
   to {
-    transform: scaleX(0);
+    stroke-dashoffset: 1;
   }
-}
-
-.pv-countdown-bar {
-  transform-origin: 0% 50%;
-  will-change: transform;
-  animation: pv-popup-countdown var(--pv-countdown, 5s) linear both;
 }
 
 /* Phones: a tighter header so the sticky bar does not eat the screen */
@@ -1272,14 +1308,15 @@ ol.pv-md-list {
   box-shadow: var(--shadow-pop);
 }
 
-/* The thin straight line at the left edge marks the card as the helper's (inset from the rounded corners) */
+/* The thin straight line at the left edge marks the card as the helper's: flush, full height, clipped by the card's radius (base.css) */
 .pv-hint-card::before {
   content: '';
   position: absolute;
-  inset-inline-start: 0;
-  inset-block: 0.75rem;
+  inset-inline-start: -1px;
+  inset-block: -1px;
   inline-size: 3px;
   background: var(--ind);
+  pointer-events: none;
 }
 
 .pv-hint-meta {
@@ -1718,7 +1755,7 @@ html:has(.pv-modal-backdrop) .pv-notice-stack {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 10px;
+  inset-block: 0;
   inline-size: 2px;
   background: var(--ind);
 }
@@ -1982,7 +2019,7 @@ p.pv-notes-state:not(.pv-notes-state--error) {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 0.875rem 0.375rem;
+  inset-block: 0;
   inline-size: 2px;
   background: var(--cat);
 }

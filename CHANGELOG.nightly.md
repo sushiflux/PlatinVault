@@ -7,6 +7,21 @@
 <a name="english"></a>
 ## English
 
+## v2026.12.33.0.3217 (α)
+
+### Overview & Games
+- 🔧 **Fix:** A game's name is now shown complete everywhere: on the tiles and in the lists of the overview, on the game page, in the statistics, when adding a game, in the AI windows and in the full-screen pop-up. A name is no longer cut off with "…" or split mid-word; a long name breaks between words and gets smaller when needed.
+
+### Live, Pop-ups & Statistics
+- ✨ **New:** The countdown of a trophy pop-up is now a ring around the trophy instead of a thin bar. It runs down clockwise in the trophy's colour – in the corner card, in the full-screen pop-up and in the overlay over the game.
+- 🔄 **Change:** Trophy colours are more generous: gold now goes to trophies that at most 20 % of players have, silver up to 60 %, bronze above that. Completed story chapters stay bronze.
+
+### Trophy Cabinet
+- 🔧 **Fix:** The plaques in the Trophy Cabinet always show a game's complete name. "Final Fantasy Resonance" used to appear torn apart as "FI-" / "NAL" / "Fanta".
+
+### Settings & Appearance
+- 🔄 **Change:** Accent lines, tab underlines and progress bars now reach the edge of their card or tile, with no gap on the left and right.
+
 ## v2026.12.32.0.311 (α)
 
 ### Live, Pop-ups & Statistics
@@ -213,6 +228,21 @@
 
 <a name="deutsch"></a>
 ## Deutsch
+
+## v2026.12.33.0.3217 (α)
+
+### Übersicht & Spiele
+- 🔧 **Behoben:** Der Name eines Spiels steht jetzt überall komplett da: auf den Kacheln und in den Listen der Übersicht, auf der Spielseite, in der Statistik, beim Spiel-Hinzufügen, in den KI-Fenstern und im Vollbild-Popup. Ein Name wird nicht mehr mit „…“ abgeschnitten oder mitten im Wort getrennt; ein langer Name bricht zwischen den Wörtern um und wird bei Bedarf kleiner.
+
+### Live, Popups & Statistiken
+- ✨ **Neu:** Der Countdown eines Trophäen-Popups ist jetzt ein Ring um den Pokal statt eines dünnen Balkens. Er läuft in der Farbe der Trophäe im Uhrzeigersinn ab – in der Karte in der Ecke, im Vollbild-Popup und im Overlay über dem Spiel.
+- 🔄 **Geändert:** Die Trophäenfarben sind großzügiger: Gold gibt es jetzt für Trophäen, die höchstens 20 % der Spieler haben, Silber bis 60 %, Bronze darüber. Abgeschlossene Story-Kapitel bleiben Bronze.
+
+### Trophäenschrank
+- 🔧 **Behoben:** Die Plaketten im Trophäenschrank zeigen immer den vollständigen Namen eines Spiels. „Final Fantasy Resonance“ stand vorher zerrissen als „FI-“ / „NAL“ / „Fanta“ da.
+
+### Einstellungen & Darstellung
+- 🔄 **Geändert:** Akzentlinien, Reiter-Striche und Fortschrittsbalken reichen jetzt bis an den Rand ihrer Karte oder Kachel, ohne Lücke links und rechts.
 
 ## v2026.12.32.0.311 (α)
 

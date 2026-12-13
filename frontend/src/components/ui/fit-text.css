@@ -1,0 +1,54 @@
+/* FitText (components/ui/FitText.tsx): a name that is always shown complete. The text is never cut or clamped and a word never breaks
+   or gets a hyphen; useFitText only lowers --pv-fit (a share of the normal font size) until the longest word and, in a box of fixed
+   height, the whole text fit. These rules are the same in both designs. */
+.pv-fit {
+  display: block;
+  min-inline-size: 0;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.pv-fit-text {
+  display: block;
+  flex: none;
+  inline-size: 100%;
+  /* 1em = the size the box sets for the name; --pv-fit shrinks it */
+  font-size: calc(1em * var(--pv-fit, 1));
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  /* Even lines: a two-word series name like "Final Fantasy" stays together over "Resonance" */
+  text-wrap: balance;
+}
+
+/* A box with `lines`: it grows with its text up to that many lines of its own line height (1lh); a longer name shrinks instead */
+.pv-fit[data-fit-lines] {
+  max-block-size: calc(var(--pv-fit-lines) * 1lh);
+}
+
+/* A game name in the title of a dialog ("Add chapter · Game"): the label stays on its line, the name takes the rest and drops under the
+   label as a whole when there is no room next to it (components/ui/GameTitleLine.tsx) */
+.pv-gtl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4em;
+  min-inline-size: 0;
+}
+
+.pv-gtl-label {
+  flex: none;
+}
+
+.pv-gtl-name {
+  flex: 1 1 12em;
+}
+
+/* A subtitle ("Name:" / "Subtitle") breaks at the separator; in free mode the two parts run on as one text */
+.pv-fit[data-fit-break='subtitle'] .pv-fit-seg {
+  display: block;
+}

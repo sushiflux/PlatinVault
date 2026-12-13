@@ -112,7 +112,7 @@ export function HeroTiles({ unlocked, total, platinumDone, bound, projection, pr
         key="progress"
         label={t('hero.progress.label')}
         order={order++}
-        below={<ProgressBar percent={percent} label={t('hero.progress.barLabel')} />}
+        below={<ProgressBar className="pv-bar-bleed" percent={percent} label={t('hero.progress.barLabel')} />}
         hint={left === 0 ? t('hero.progress.hintDone', { percent: shownPercent }) : t('hero.progress.hintOpen', { percent: shownPercent, open: fmt.int(left) })}
       >
         <div className="pv-fig-value">

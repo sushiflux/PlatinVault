@@ -17,7 +17,7 @@
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 0.25rem;
+  inset-block: 0;
   inline-size: 2px;
   background: var(--pv-accent);
 }

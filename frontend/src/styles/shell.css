@@ -160,8 +160,9 @@ a.pv-user:hover .pv-user-name {
 .pv-shell-utils .pv-icon-btn[aria-current='page']::after {
   content: '';
   position: absolute;
-  inset-inline: 0.75rem;
-  inset-block-end: 0.25rem;
+  /* -1px: over the button's transparent 1 px frame, the button clips it with its radius (base.css) */
+  inset-inline: -1px;
+  inset-block-end: -1px;
   block-size: 2px;
   background: var(--ind);
 }
@@ -241,9 +242,12 @@ a.pv-user:hover .pv-user-name {
   min-inline-size: 0;
 }
 
+/* The name of the open game: whole, never cut (components/ui/FitText.tsx). Two lines fit beside the 48 px collapse button, a longer name gets a smaller font. */
 .pv-snav-game-title {
+  flex: 1 1 0;
   font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
@@ -300,9 +304,9 @@ a.pv-user:hover .pv-user-name {
 .pv-ni[data-active='true']::before {
   content: '';
   position: absolute;
-  /* Inset from the sidebar edge so it never touches the border; 4 px, straight, square ends */
-  inset-inline-start: 0.375rem;
-  inset-block: 0.375rem;
+  /* Flush on the row's left edge over its full height; 4 px, straight, square ends */
+  inset-inline-start: 0;
+  inset-block: 0;
   inline-size: 4px;
   background: var(--ind);
 }
@@ -488,8 +492,8 @@ a.pv-user:hover .pv-user-name {
 .pv-flyout-item[aria-current='page']::before {
   content: '';
   position: absolute;
-  inset-inline-start: 6px;
-  inset-block: 8px;
+  inset-inline-start: 0;
+  inset-block: 0;
   inline-size: 4px;
   background: var(--ind);
 }
@@ -532,8 +536,8 @@ a.pv-user:hover .pv-user-name {
 .pv-ovfmenu-item[aria-current='page']::before {
   content: '';
   position: absolute;
-  inset-inline-start: 6px;
-  inset-block: 8px;
+  inset-inline-start: 0;
+  inset-block: 0;
   inline-size: 4px;
   background: var(--ind);
 }

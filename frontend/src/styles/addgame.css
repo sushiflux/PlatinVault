@@ -248,9 +248,9 @@
   min-inline-size: 0;
 }
 
+/* The game's name whole, never cut or split (components/ui/FitText.tsx) */
 .pv-igdb-hit-name {
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
 .pv-igdb-hit-meta,
@@ -342,7 +342,6 @@
   margin: 0;
   font-size: 1.0625rem;
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
 /* One grid for all rows, so the values start at the same place: icon | name of the fact | value */
@@ -477,7 +476,7 @@
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 0.5rem;
+  inset-block: 0;
   inline-size: 2px;
   background: var(--ind);
 }

@@ -591,20 +591,21 @@
 }
 
 /* ---------------------------------------------------------------- trophy progress line (components/ui/ProgressBar.tsx)
-   The old bar: a rounded track with the whole gradient shining faintly through, a fill that is a window onto the same gradient (cool
-   at the start, warm near 100 %) with a soft top light, and a polished gold fill at 100 %. The height stays the 3 px of the light line
-   (rigid layout); a 1 px frame in the strong border colour keeps the line readable (>= 3:1) on the card in both themes. */
+   The old bar: a track with the whole gradient shining faintly through, a fill that is a window onto the same gradient (cool at the
+   start, warm near 100 %) with a soft top light, and a polished gold fill at 100 %. Square ends: the line runs edge to edge (base.css),
+   no pill. The height stays the 3 px of the light line (rigid layout); a 1 px hairline above and below in the strong border colour keeps
+   the line readable (>= 3:1) on the card in both themes (on a card's bottom edge the lower one is outside the card and clipped). */
 :root[data-design='classic'] .pv-pbar .progress-bar-track {
-  border-radius: 999px;
+  border-radius: 0;
   background:
     linear-gradient(var(--pv-pbar-veil), var(--pv-pbar-veil)),
     var(--pv-pbar-grad);
-  box-shadow: 0 0 0 1px var(--border-strong);
+  box-shadow: 0 -1px 0 var(--border-strong), 0 1px 0 var(--border-strong);
 }
 
 :root[data-design='classic'] .pv-pbar .progress-bar-fill {
   position: relative;
-  border-radius: 999px;
+  border-radius: 0;
   background-color: transparent;
   background-image: var(--pv-pbar-grad);
   background-repeat: no-repeat;
@@ -620,13 +621,13 @@
   background: linear-gradient(rgba(255, 255, 255, var(--pv-gloss)), rgba(255, 255, 255, 0));
 }
 
-/* 100 %: the polished gold fill and a gold frame with a soft glow */
+/* 100 %: the polished gold fill and gold hairlines with a soft glow */
 :root[data-design='classic'] .pv-pbar[data-complete] .progress-bar-track {
-  box-shadow: 0 0 0 1px var(--accent-gold), 0 0 10px -2px rgba(217, 140, 6, 0.5);
+  box-shadow: 0 -1px 0 var(--accent-gold), 0 1px 0 var(--accent-gold), 0 0 10px -2px rgba(217, 140, 6, 0.5);
 }
 
 :root[data-design='classic'][data-theme='dark'] .pv-pbar[data-complete] .progress-bar-track {
-  box-shadow: 0 0 0 1px var(--accent-gold), 0 0 10px -2px rgba(252, 200, 60, 0.45);
+  box-shadow: 0 -1px 0 var(--accent-gold), 0 1px 0 var(--accent-gold), 0 0 10px -2px rgba(252, 200, 60, 0.45);
 }
 
 :root[data-design='classic'] .pv-pbar[data-complete] .progress-bar-fill {
@@ -641,13 +642,9 @@
   font-weight: 800;
 }
 
-/* The gold line at 100 %: the old polished gold, rounded ends, a soft glow and a top light. The dark gold edge stops stay (>= 3:1) */
+/* The gold line at 100 %: the old polished gold, square ends (it runs edge to edge), a soft glow and a top light. The dark gold edge stops stay (>= 3:1) */
 :root[data-design='classic'] .pv-plat-line {
   filter: drop-shadow(0 0 4px rgba(236, 170, 40, 0.5));
-}
-
-:root[data-design='classic'] .pv-plat-line-gold {
-  border-radius: 999px;
 }
 
 :root[data-design='classic'] .pv-plat-line-gold::before {

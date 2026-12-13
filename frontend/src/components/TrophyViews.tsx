@@ -367,7 +367,8 @@ function TruncatedTitle({ text, expanded = false }: { text: string; expanded?: b
   )
 }
 
-// Progress of a counter achievement: thin bar plus "244 / 10.000 (2 %)"
+// Progress of a counter achievement: "244 / 10.000 (2 %)" in the padded content and a thin line on the bottom edge of the card (or dialog)
+// it sits in, edge to edge (.pv-bar-edge, base.css: out of the flow, the card clips it with its radius)
 export function AchievementProgress({ current, max }: { current: number; max: number }) {
   const { t, number } = useTrophyText()
   const fmt = useFormat()
@@ -380,7 +381,7 @@ export function AchievementProgress({ current, max }: { current: number; max: nu
           {number(current)} / {number(max)} ({fmt.percent(percent)})
         </span>
       </div>
-      <ProgressBar percent={percent} label={t('trophy.progress.label')} />
+      <ProgressBar className="pv-bar-edge" percent={percent} label={t('trophy.progress.label')} />
     </div>
   )
 }
@@ -696,14 +697,14 @@ export function TrophyTile({ ach, tip, covered, notesEnabled, onOpen, pin, check
             </span>
             {percentText(ach) !== null && <span style={{ color: 'var(--text-muted)' }}>{percentText(ach)}</span>}
           </span>
-          {/* Reserved even without a counter, so every tile in a row has the same height */}
-          <span className="block h-[3px] w-full" aria-hidden="true">
-            {hasCounter(ach) && (
-              <span className="block h-full w-full" style={{ background: 'var(--track)' }}>
-                <span className="block h-full" style={{ width: `${counterPercent(ach.progressCurrent ?? 0, ach.progressMax ?? 1)}%`, background: 'var(--prog)' }} />
-              </span>
-            )}
-          </span>
+          {/* The room of the line, reserved even without a counter, so every tile in a row has the same height; the line itself lies on the
+              tile's bottom edge, edge to edge (.pv-bar-edge, base.css) */}
+          <span className="block h-[3px] w-full" aria-hidden="true" />
+          {hasCounter(ach) && (
+            <span className="pv-arow-bar pv-bar-edge" aria-hidden="true">
+              <span style={{ width: `${counterPercent(ach.progressCurrent ?? 0, ach.progressMax ?? 1)}%` }} />
+            </span>
+          )}
         </button>
       </Tooltip>
       {/* In the corner of the tile, beside the centred icon: the tile keeps its size */}
@@ -782,7 +783,7 @@ export function TrophyRow({ ach, tip, tipOpen = false, covered, notesEnabled, on
                 <span style={{ color: 'var(--link)' }}>
                   {number(ach.progressCurrent ?? 0)} / {number(ach.progressMax ?? 0)}
                 </span>
-                <span className="pv-arow-bar">
+                <span className="pv-arow-bar pv-bar-edge">
                   <span style={{ width: `${counterPercent(ach.progressCurrent ?? 0, ach.progressMax ?? 1)}%` }} />
                 </span>
               </span>
@@ -818,7 +819,7 @@ export function TrophyDetailDialog({ item, onClose }: { item: TrophyItemProps; o
         role="dialog"
         aria-modal="true"
         aria-label={item.ach.displayName}
-        className="pv-modal pv-trophy-dialog relative w-full max-w-lg p-5"
+        className="pv-modal pv-trophy-dialog pv-bar-host w-full max-w-lg p-5"
         data-unlocked={item.ach.achieved ? '' : undefined}
         onClick={(e) => e.stopPropagation()}
       >

@@ -9,6 +9,7 @@ import { useAiPicker } from './ai/AiChoice'
 import { AiProgressLines, AiProgressOverlay } from './ai/AiProgress'
 import { useAiProgress } from './ai/useAiProgress'
 import { ErrorDetails } from './ui/ErrorDetails'
+import { GameTitleLine } from './ui/GameTitleLine'
 import { AiRunButton } from './ai/AiRunButton'
 import { isAiProvider } from './ai/aiProviders'
 import { keyOf, TopicGroup, usePlanSelection } from './ai/PlanTopics'
@@ -101,7 +102,7 @@ export function GuideBuilderDialog({ slug, gameTitle, provider, onClose, onDone,
           <div className="min-w-0">
             <h2 id="guide-builder-title" className="flex items-center gap-2 text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
               <IconWand size={20} style={{ color: 'var(--accent-crystal)' }} />
-              <span className="truncate">{t('game:builder.title', { game: gameTitle })}</span>
+              <GameTitleLine label={t('game:builder.title')} game={gameTitle} />
             </h2>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               {t('game:builder.intro')}

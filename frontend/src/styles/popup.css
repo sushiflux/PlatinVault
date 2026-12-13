@@ -1,6 +1,6 @@
 /* The card trophy popup (components/TrophyNotification.tsx, also the in-game overlay page and the tour): the light look of variant "Kristall".
-   One surface with a hairline frame, the thin straight tier line at the left edge (inset from the corners), the tier word, the name, the
-   description and the unlock time; the thin time line (PopupCountdown) runs along the bottom edge. The popup floats over other content,
+   One surface with a hairline frame, the thin straight tier line at the left edge (flush, full height), the tier word, the name, the
+   description and the unlock time; the countdown ring (PopupCountdown) lies around the trophy. The popup floats over other content,
    so it is the one place with the pop shadow token. Light and dark follow the tokens; the tier colours are the --tier-* tokens, each one
    >= 3:1 on the surface (index.css), the tier words use the --tier-*-text tokens (>= 4.5:1). */
 
@@ -35,15 +35,32 @@
   --pv-tier-text: var(--tier-bronze-text);
 }
 
-/* The thin tier line at the left edge */
-.pv-popup-card::before {
+/* The edge layer: lies exactly over the card's border box (-1px = over the 1 px frame) with the card's own outer radius and clips what is
+   drawn in it. It carries only the thin tier line at the left edge, so the line sits flush on the edge and runs its full height right into
+   the rounded corners, over the frame, with no gap on either side. It is a separate layer (not overflow: hidden on the card) because the
+   trophy's burst and the pop shadow reach beyond the card. */
+.pv-popup-edge {
+  position: absolute;
+  inset: -1px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+.pv-popup-edge::before {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 0.625rem;
+  inset-block: 0;
   inline-size: 3px;
   background: var(--pv-tier);
-  pointer-events: none;
+}
+
+/* The countdown ring (68 px) is centred on the trophy slot (51 px wide) and reaches 8.4 px past it on each side. The slot keeps its size; 6 px of
+   extra room on its right (the text column gives them up, the card keeps its size) leave the ring about as much air to the cover icon (11.6 px)
+   as it has to the tier line on the left (9.6 px, 20 px padding). */
+.pv-popup-trophy {
+  margin-inline-end: 0.375rem;
 }
 
 .pv-popup-icon {

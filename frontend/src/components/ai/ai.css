@@ -9,7 +9,7 @@
 .pv-ai-run--quiet .pv-ai-run__seg::before {
   content: '';
   position: absolute;
-  inset-block: 0.875rem;
+  inset-block: 0;
   inset-inline-start: -0.125rem;
   inline-size: 1px;
   background: var(--border-strong);
@@ -70,7 +70,7 @@
 .pv-ai-choice__row[data-selected]::before {
   content: '';
   position: absolute;
-  inset-block: 0.5rem;
+  inset-block: 0;
   inset-inline-start: 0;
   inline-size: 2px;
   background: var(--ind);
@@ -129,8 +129,8 @@
 .pv-topic[data-selected]::before {
   content: '';
   position: absolute;
-  inset-block: 0.5rem;
-  inset-inline-start: 0;
+  inset-block: -1px;
+  inset-inline-start: -1px;
   inline-size: 2px;
   background: var(--ind);
 }

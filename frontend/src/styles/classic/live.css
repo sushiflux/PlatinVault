@@ -200,12 +200,12 @@
 
 :root[data-design='classic'] .pv-arow-bar {
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 :root[data-design='classic'] .pv-arow-bar > span {
   background: var(--accent-crystal);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 /* ==================== "Im Blick" (components/pins) ==================== */
@@ -252,16 +252,16 @@
   color: var(--accent-crystal);
 }
 
-/* The progress line is the small round bar with an inner hairline again */
+/* The progress line is the small bar with an inner hairline again, square ends (it runs edge to edge: base.css .pv-bar-edge) */
 :root[data-design='classic'] .pv-pin-bar {
   background: var(--bg-elevated);
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 var(--border-subtle);
 }
 
 :root[data-design='classic'] .pv-pin-bar > span {
   background: var(--accent-crystal);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 /* Title line: heavy title, the count as a small pill */
@@ -372,11 +372,11 @@
   font-weight: 700;
 }
 
-/* ==================== time line of the popups (components/PopupCountdown.tsx) ==================== */
-/* The old one: a glowing line that fades from the tier colour to white at its front. The tier colour is --pv-tier of the popup. */
-:root[data-design='classic'] [data-popup-countdown-bar] {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--pv-tier) 80%, transparent) 0%, var(--pv-tier) 88%, #ffffff 100%) !important;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--pv-tier) 60%, transparent);
+/* ==================== countdown ring of the popups (components/PopupCountdown.tsx) ==================== */
+/* The ring glows softly in the tier colour like the rest of the old popup (the tier colour is --pv-tier of the card or of the full-window popup;
+   the glow stays below the strength at which the arc would drop under 3:1 against it) */
+:root[data-design='classic'] .pv-countdown-svg {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--pv-tier) 40%, transparent));
 }
 
 /* ==================== trophy card popup (components/TrophyNotification.tsx, also the in-game overlay and the tour) ==================== */
@@ -402,7 +402,11 @@
     0 0 25px color-mix(in srgb, var(--pv-tier) 25%, transparent);
 }
 
-/* The tier line of the light card is gone; the pseudo-element carries the sheen instead (gold and platinum only) */
+/* The tier line of the light card is gone (the edge layer keeps only the time line); the pseudo-element carries the sheen instead (gold and platinum only) */
+:root[data-design='classic'] .pv-popup-edge::before {
+  content: none;
+}
+
 :root[data-design='classic'] .pv-popup-card::before {
   inset: 0;
   inline-size: auto;
@@ -475,13 +479,9 @@
   font-weight: 500;
 }
 
-/* The time line: the round 3 px line a little above the edge, its track the faint tier tint */
-:root[data-design='classic'] .pv-popup-card [data-popup-countdown] {
-  inset-inline: 1rem !important;
-  inset-block-end: 0.3rem !important;
-  block-size: 3px !important;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--pv-tier) 20%, transparent) !important;
+/* The countdown ring's track: the faint tier tint on the fixed dark card (the default --track is a light-theme surface colour) */
+:root[data-design='classic'] .pv-popup-card {
+  --pv-ring-track: color-mix(in srgb, var(--pv-tier) 20%, transparent);
 }
 
 /* ==================== full-window popup (components/FullscreenAchievement.tsx) ==================== */

@@ -7,6 +7,7 @@ import { fetchGames } from '../api/client'
 import { useFormat } from '../i18n/format'
 import type { PlatinumData } from '../utils/animationQueue'
 import { CrystalIntro } from './platinum/CrystalIntro'
+import { FitText } from './ui/FitText'
 import { TierTrophy } from './platinum/TierTrophy'
 
 interface PlatinumCelebrationProps {
@@ -331,7 +332,7 @@ export function PlatinumCelebration({ data, onDismiss, dismissHint = true }: Pla
             >
               {cover && <CoverThumb key={cover} url={cover} />}
               <div className="min-w-0">
-                <div className="pv-pcel-game truncate text-lg font-semibold text-white sm:text-xl">{data.gameName}</div>
+                <FitText text={data.gameName} lines={2} className="pv-pcel-game text-lg font-semibold leading-tight text-white sm:text-xl" />
                 <div className="text-sm font-semibold text-slate-200">{summary}</div>
                 <div className="text-xs text-slate-400">{fmt.date(new Date(), 'dateLong')}</div>
               </div>

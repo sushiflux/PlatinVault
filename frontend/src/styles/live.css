@@ -155,7 +155,7 @@
 
   .pv-lf-stackable > button[aria-pressed='true']::after {
     inset-inline: 0 auto;
-    inset-block: 0.5rem;
+    inset-block: 0;
     inline-size: 2px;
     block-size: auto;
   }
@@ -194,7 +194,7 @@
 
   .pv-lf-fit > button[aria-pressed='true']::after {
     inset-inline: 0 auto;
-    inset-block: 0.5rem;
+    inset-block: 0;
     inline-size: 2px;
     block-size: auto;
   }
@@ -203,6 +203,10 @@
 /* ---------- the list in "Liste": hairline rows on one surface ---------- */
 .pv-alist {
   container: pv-alist / inline-size;
+  /* Clips with the list's radius up to the outer edge of its 1 px frame: the progress line of a row (.pv-bar-edge, base.css) runs flush
+     from the left to the right edge of the list, into its rounded bottom corners */
+  overflow: clip;
+  overflow-clip-margin: 1px;
 }
 
 .pv-arow {
@@ -221,10 +225,16 @@
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 0.625rem;
+  inset-block: 0;
   inline-size: 2px;
   background: var(--accent-emerald);
   pointer-events: none;
+}
+
+/* The card-shaped row has a (transparent) 1 px frame and a radius: the line reaches over the frame, the row clips it (base.css) */
+.pv-tr[data-unlocked]::before {
+  inset-inline-start: -1px;
+  inset-block: -1px;
 }
 
 .pv-arow-main {
@@ -342,6 +352,8 @@
   font-size: 0.875rem;
 }
 
+/* The thin progress line of a counter achievement (list row and tile): 3 px, square ends, on the bottom edge of the row or tile, edge to
+   edge (.pv-bar-edge, base.css) */
 .pv-arow-bar {
   display: block;
   block-size: 3px;

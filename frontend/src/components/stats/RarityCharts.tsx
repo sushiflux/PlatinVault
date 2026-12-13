@@ -207,7 +207,7 @@ export function TierMeters({ data, order }: TierProps) {
                   {tier.achieved} <span style={{ color: 'var(--viz-ink-2)' }}>/ {tier.total}</span>
                 </span>
               </div>
-              <div className="pv-viz-meter" style={{ '--meter-color': tier.color } as CSSProperties}>
+              <div className="pv-viz-meter pv-bar-bleed" style={{ '--meter-color': tier.color } as CSSProperties}>
                 {pct > 0 && <Grow delay={i * 0.07} style={{ width: `${pct}%` }} />}
               </div>
             </div>

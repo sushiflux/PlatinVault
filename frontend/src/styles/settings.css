@@ -280,7 +280,7 @@
 .pv-set-pos button[aria-pressed='true']::after {
   content: '';
   position: absolute;
-  inset-inline: 0.625rem;
+  inset-inline: 0;
   inset-block-end: 0;
   block-size: 2px;
   background: var(--ind);
@@ -340,10 +340,11 @@
 .pv-set-guide::before {
   content: '';
   position: absolute;
-  inset-inline-start: 0;
-  inset-block: 0.5rem;
+  inset-inline-start: -1px;
+  inset-block: -1px;
   inline-size: 2px;
   background: var(--pv-accent);
+  pointer-events: none;
 }
 
 .pv-set-guide > :is(h4, .pv-set-guide__title) {

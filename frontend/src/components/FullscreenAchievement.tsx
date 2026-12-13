@@ -8,13 +8,14 @@ import { useFormat } from '../i18n/format'
 import { useMediaQuery } from '../utils/useMediaQuery'
 import { useUnlockStamp } from '../utils/unlockStamp'
 import { PopupCountdown } from './PopupCountdown'
+import { FitText } from './ui/FitText'
 import { TierTrophy, tierGlow } from './platinum/TierTrophy'
 import { POPUP_ICON_IMG_PROPS, TrophyGlyph, useIconFailure } from './trophies/TrophyGlyph'
 
 // The "Vollbild" popup position: for a few seconds the whole window belongs to the achievement that was just unlocked.
 //
 // The stage stays a dark cinema moment in both themes on purpose (the one festive full-window moment besides the platinum celebration); its
-// lines are thin and straight, its type is 600 weight, and the time line along the bottom edge is the shared PopupCountdown.
+// lines are thin and straight, its type is 600 weight, and the countdown ring around the trophy is the shared PopupCountdown.
 //
 // Self-contained on purpose: it needs only the achievement (its tier decides the colours), an optional game name and a dismiss
 // callback, and it never reads the theme (the stage is dark in the light and the dark theme alike, like a cinema moment). The
@@ -29,8 +30,7 @@ interface FullscreenAchievementProps {
   onDismiss: () => void
   // False in the in-game overlay of the Windows program: its window lets every click through to the game, so the hint is left out
   dismissHint?: boolean
-  // How long the popup stays in total: draws the thin time bar along the bottom edge of the window that runs out in exactly that
-  // time. Not given = no bar.
+  // How long the popup stays in total: draws the countdown ring around the trophy that runs out in exactly that time. Not given = no ring.
   visibleMs?: number
 }
 
@@ -73,7 +73,8 @@ const BAND_KEY = {
 // Portrait stacks everything in one centred column, landscape puts the trophy beside the text.
 const SIZES = {
   portrait: {
-    stage: { flexDirection: 'column', textAlign: 'center', gap: 'clamp(1rem, 3.2vh, 3rem)', maxWidth: 'min(100%, 44rem)' },
+    // The gap also covers the part of the countdown ring that reaches past the trophy (the ring is 26 % wider than it, so 7 % of its width above and below)
+    stage: { flexDirection: 'column', textAlign: 'center', gap: 'calc(0.07 * clamp(7rem, min(56vw, 28vh), 22rem) + clamp(1rem, 3.2vh, 3rem))', maxWidth: 'min(100%, 44rem)' },
     trophy: 'clamp(7rem, min(56vw, 28vh), 22rem)',
     text: { alignItems: 'center', maxWidth: '100%' },
     icon: 'clamp(2.75rem, min(14vw, 6vh), 5rem)',
@@ -83,7 +84,9 @@ const SIZES = {
     game: 'clamp(0.75rem, min(3.4vw, 1.6vh), 1.25rem)',
   },
   landscape: {
-    stage: { flexDirection: 'row', textAlign: 'left', gap: 'clamp(1.5rem, 6vh, 7rem)', maxWidth: '100%' },
+    // The gap also covers the part of the countdown ring that reaches past the trophy (13 % of its width on each side), so the ring keeps about
+    // two thirds of the usual air to the text and never touches it
+    stage: { flexDirection: 'row', textAlign: 'left', gap: 'calc(0.13 * clamp(6rem, min(38vh, 26vw), 44rem) + clamp(1.25rem, 4vh, 4.5rem))', maxWidth: '100%' },
     trophy: 'clamp(6rem, min(38vh, 26vw), 44rem)',
     text: { alignItems: 'flex-start', maxWidth: 'min(50vw, max(24rem, 76vh))' },
     icon: 'clamp(2.75rem, 6.5vh, 7.5rem)',
@@ -258,6 +261,18 @@ export function FullscreenAchievement({ achievement, gameName, onDismiss, dismis
                   className="relative h-full w-full"
                   style={{ filter: `drop-shadow(0 0 28px ${glow}80) drop-shadow(0 14px 22px rgba(2, 6, 23, 0.6))` }}
                 />
+                {/* The countdown ring around the trophy (26 % wider than it); out of the flow, runs out when the popup is removed. Above the trophy, so its glow and shadow never tint it. */}
+                {visibleMs !== undefined && (
+                  <PopupCountdown
+                    key={`${achievement.apiName}-${achievement.unlockTime ?? ''}-${visibleMs}`}
+                    durationMs={visibleMs}
+                    color={edge}
+                    track={`${edge}33`}
+                    backing="rgba(2, 6, 23, 0.6)"
+                    diameter="126%"
+                    strokeWidth="clamp(4px, 0.9vh, 12px)"
+                  />
+                )}
               </motion.div>
 
               {/* Words */}
@@ -350,28 +365,18 @@ export function FullscreenAchievement({ achievement, gameName, onDismiss, dismis
                       gap: '0.5em',
                       fontSize: size.game,
                       letterSpacing: '0.14em',
+                      // Unitless: FitText sizes its box in line heights
+                      lineHeight: 1.3,
                     }}
                     {...rise(TEXT_AT + 0.36)}
                   >
                     <IconDeviceGamepad2 size="1.35em" aria-hidden="true" style={{ flexShrink: 0, color: tone }} />
-                    <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>
-                      {gameName}
-                    </span>
+                    {/* A game name is always complete (never hyphenated, broken mid-word or cut): it shrinks to fit two lines instead */}
+                    <FitText text={gameName} lines={2} className="pv-fsa-game min-w-0" />
                   </motion.div>
                 )}
               </div>
             </motion.div>
-
-            {/* The time bar along the bottom edge of the window; out of the flow, runs out when the popup is removed */}
-            {visibleMs !== undefined && (
-              <PopupCountdown
-                key={`${achievement.apiName}-${achievement.unlockTime ?? ''}-${visibleMs}`}
-                durationMs={visibleMs}
-                color={edge}
-                track={`${edge}33`}
-                style={{ insetInline: 0, insetBlockEnd: 0, blockSize: 'clamp(3px, 0.45vh, 6px)' }}
-              />
-            )}
 
             {/* How to leave early; out of the flow, and left out on very short windows and in the click-through overlay */}
             {dismissHint && (

@@ -32,6 +32,7 @@ import { addCabinetPresented, fetchCabinetPresented } from '../../api/client'
 import type { ShowcaseGameDto } from '../../api/types'
 import { useFormat } from '../../i18n/format'
 import { TierTrophy } from '../platinum/TierTrophy'
+import { FitText } from '../ui/FitText'
 import { Switch } from '../ui/Switch'
 import { TierIcon } from '../ui/TierIcon'
 import { Tooltip } from '../ui/Tooltip'
@@ -165,38 +166,14 @@ function byPlatinumDesc(locale: string) {
     (Date.parse(b.platinumAt ?? '') || 0) - (Date.parse(a.platinumAt ?? '') || 0) || a.name.localeCompare(b.name, locale)
 }
 
-// Smallest size the title may shrink to (relative to its normal size) before it is cut with an ellipsis
-const MIN_FIT_SCALE = 0.78
-
-// Title on the plaque. Normally balanced over at most two lines (hyphenated per the page language); with `fit` (smallest
-// shelf size) it is ONE line that shrinks a little to fit the plate, then ends in an ellipsis. The full name is in the
-// tooltip and in the detail panel.
-function PlaqueName({ name, fit, stamp }: { name: string; fit: boolean; stamp: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-
-  useLayoutEffect(() => {
-    const element = ref.current
-    if (!element) return
-    const apply = () => {
-      element.style.fontSize = ''
-      if (!fit) return
-      const available = element.clientWidth
-      const needed = element.scrollWidth
-      if (available > 0 && needed > available) {
-        element.style.fontSize = `calc(var(--cab-name) * ${Math.max(MIN_FIT_SCALE, available / needed).toFixed(3)})`
-      }
-    }
-    apply()
-    const observer = new ResizeObserver(apply)
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [fit, name])
-
+// Title on the plaque: ALWAYS the complete name (user rule 2026-12-13). The box keeps the size of two lines (one at the smallest shelf
+// size), so the plaque never changes with its name; the text breaks between words only (at a subtitle first, otherwise balanced) and
+// gets smaller until the longest word and the whole name fit the box. Never cut, never hyphenated. The tooltip repeats the name with
+// the stamp.
+function PlaqueName({ name, stamp }: { name: string; stamp: string }) {
   return (
     <Tooltip label={name} description={stamp || undefined} side="top" className="pv-cab-tip">
-      <span ref={ref} className="pv-cab-plaque-name">
-        {name}
-      </span>
+      <FitText text={name} className="pv-cab-plaque-name" fitHeight />
     </Tooltip>
   )
 }
@@ -290,14 +267,12 @@ function Slot({
   selected,
   index,
   row,
-  fit,
   onToggle,
   intro,
   isNew = false,
   reduce = false,
 }: {
   game: ShowcaseGameDto
-  fit: boolean
   selected: boolean
   index: number
   row: number
@@ -347,7 +322,7 @@ function Slot({
       <motion.span className="pv-cab-front" {...introPlaque(intro, reduce)}>
         <span className="pv-cab-plaque">
           <span className="pv-cab-plaque-sheen" aria-hidden="true" />
-          <PlaqueName name={game.name} fit={fit} stamp={parts ? t('plaque.stamp', { date: parts[0], time: parts[1] }) : ''} />
+          <PlaqueName name={game.name} stamp={parts ? t('plaque.stamp', { date: parts[0], time: parts[1] }) : ''} />
           {/* Always rendered so every plaque keeps its height; empty when the time is unknown */}
           <span className="pv-cab-plaque-date">
             {parts && (
@@ -462,7 +437,7 @@ function InfoCard({ game, onNavigate }: { game: ShowcaseGameDto; onNavigate: () 
           <Cover game={game} />
         </div>
         <div style={{ minWidth: 0 }}>
-          <h3>{game.name}</h3>
+          <FitText as="h3" text={game.name} />
           {game.platinumAt && (
             <p className="pv-cab-info-date">
               <IconCalendarEvent size="1.15em" aria-hidden="true" />
@@ -1244,7 +1219,6 @@ function CabinetDialog({ onClose }: { onClose: () => void }) {
                     game={game}
                     index={index}
                     row={Math.floor(index / columns)}
-                    fit={size === 0}
                     selected={selected !== null && cabinetKey(selected) === cabinetKey(game)}
                     onToggle={toggle}
                     intro={introOf(cabinetKey(game))}

@@ -120,8 +120,11 @@
 }
 
 /* Thin straight accent lines (2 px, square ends). Colour via --pv-accent (default: the active-indicator colour).
-   .pv-accent-left: a line on the left edge, inset from top and bottom (notices, active entries, hint boxes).
-   .pv-accent-bottom: a line along the bottom edge, inset left and right (selected tab, selected segment). */
+   The rule for every accent line of the app: it sits FLUSH on the element's edge and runs its FULL length, right into the rounded
+   corners - never inset, never stopping short. Where the element has a corner radius (and a 1 px frame), the element clips the line
+   with its own radius (the clip rule below) and the line reaches out over the frame (-1px), so no gap is left on either side.
+   .pv-accent-left: a line on the left edge over the full height (notices, active entries, hint boxes).
+   .pv-accent-bottom: a line along the bottom edge over the full width (selected tab, selected segment). */
 .pv-accent-left,
 .pv-accent-bottom {
   position: relative;
@@ -131,7 +134,7 @@
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block: 0.5rem;
+  inset-block: 0;
   inline-size: 2px;
   background: var(--pv-accent, var(--ind));
   pointer-events: none;
@@ -140,11 +143,61 @@
 .pv-accent-bottom::after {
   content: '';
   position: absolute;
-  inset-inline: 0.625rem;
+  inset-inline: 0;
   inset-block-end: 0;
   block-size: 2px;
   background: var(--pv-accent, var(--ind));
   pointer-events: none;
+}
+
+/* The clip rule: an element that carries an edge accent line and has rounded corners clips the line with its radius
+   (overflow: clip does not make a scroll container and changes no layout). A 1 px frame is inside the clip too (the clip margin), so
+   the line may reach over it. Elements that already clip (overflow: hidden) need nothing more. Put the class of a new accent-line
+   element in this list. */
+.pv-note,
+.pv-set-guide,
+.pv-hint-card,
+.pv-topic,
+.pv-tr,
+.pv-puzzle,
+.pv-boss,
+.pv-overview,
+.pv-langmenu-item,
+.pv-ovfmenu-item,
+.pv-flyout-item,
+.pv-cab-light-option,
+.pv-shell-utils .pv-icon-btn[aria-current='page'],
+.pv-cbar-search-btn[data-active='true'] {
+  overflow: clip;
+  overflow-clip-margin: 1px;
+}
+
+/* Progress lines run edge to edge ("randlos"): flush to the left and right edge of the tile, card or column they belong to, square ends,
+   no gap on either side - the same rule as the accent lines above. Two placements:
+   .pv-bar-edge  - the line lies on the BOTTOM edge of the card (absolute, so the card keeps its size and nothing moves when the figure
+                   changes). The card clips it with its radius (it is in the clip list above, or clips on its own: .pv-bar-host) and the line
+                   reaches over the card's 1 px frame, so no sliver of the card surface is left beside it. --pv-frame = width of that frame;
+                   a card without a frame sets it to 0. The label or figure of the line stays inside the padded content.
+   .pv-bar-bleed - the line stays in the flow, at its place between texts, and grows by the padding of its column on both sides
+                   (--pv-bleed-s / --pv-bleed-e = the padding the column takes back). For a line that has no card edge of its own: it then
+                   spans the full width of its column, cell or dialog.
+   The line's own element (.pv-pbar, .pv-pin-bar, .pv-arow-bar, .pv-viz-meter) carries one of the classes. */
+.pv-bar-host {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: var(--pv-frame, 1px);
+}
+
+.pv-bar-edge {
+  position: absolute;
+  inset-inline: calc(var(--pv-frame, 1px) * -1);
+  inset-block-end: calc(var(--pv-frame, 1px) * -1);
+  margin: 0;
+  pointer-events: none;
+}
+
+.pv-bar-bleed {
+  margin-inline: calc(var(--pv-bleed-s, 0px) * -1) calc(var(--pv-bleed-e, 0px) * -1);
 }
 
 /* A calm note on a surface: hairline frame, thin left line in its meaning colour. Tones: --info (crystal, default), --ok, --warn,
@@ -163,10 +216,11 @@
 .pv-note::before {
   content: '';
   position: absolute;
-  inset-inline-start: 0;
-  inset-block: 0.5rem;
+  inset-inline-start: -1px;
+  inset-block: -1px;
   inline-size: 2px;
   background: var(--pv-accent);
+  pointer-events: none;
 }
 
 .pv-note--ok {

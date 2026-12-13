@@ -78,8 +78,8 @@
 .pv-overview::before {
   content: '';
   position: absolute;
-  inset-block: 0.75rem;
-  inset-inline-start: 0;
+  inset-block: -1px;
+  inset-inline-start: -1px;
   inline-size: 2px;
   background: var(--pv-card-line, var(--accent-crimson));
 }
@@ -751,7 +751,7 @@
 .pv-toc-link[aria-current='location']::before {
   content: '';
   position: absolute;
-  inset-block: 0.5rem;
+  inset-block: 0;
   inset-inline-start: 0;
   inline-size: 2px;
   background: var(--ind);
@@ -809,7 +809,7 @@
 .pv-quests::before {
   content: '';
   position: absolute;
-  inset-block: 0.125rem;
+  inset-block: 0;
   inset-inline-start: 0;
   inline-size: 2px;
   background: var(--border-strong);

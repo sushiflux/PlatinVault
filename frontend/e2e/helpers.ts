@@ -93,3 +93,149 @@ export function settingsStub(over: Record<string, unknown> = {}) {
     ...over,
   }
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Stubbed answers of the game page, the pins and the trophy statistics: the pages that carry progress bars. One list of fixtures for every
+// spec that needs a game with figures (nothing here is real data).
+
+export const GAME_APP_ID = 1002
+
+/** One answer of the stubbed backend for the game page and everything that hangs on it, or null when the path is not one of those. */
+export function gameApiAnswer(pathname: string): unknown | null {
+  const ach = (apiName: string, over: Record<string, unknown>) => ({
+    ...trophy(OK_ICON, { apiName, displayName: `Trophy ${apiName}`, description: 'A description that is long enough to wrap onto a second line of a card.' }),
+    ...over,
+  })
+  const achievements = [
+    ach('a1', { achieved: true, rarityTier: 'Bronze' }),
+    ach('a2', { achieved: false, unlockTime: null, rarityTier: 'Silver', progressCurrent: 312, progressMax: 500 }),
+    ach('a3', { achieved: false, unlockTime: null, rarityTier: 'Gold', progressCurrent: 40, progressMax: 100 }),
+    ach('a4', { achieved: false, unlockTime: null, rarityTier: 'Gold' }),
+  ]
+  if (pathname === '/api/games/game-2') {
+    return {
+      id: 'id-2',
+      slug: 'game-2',
+      title: 'Bravo',
+      subtitle: '',
+      steamAppId: GAME_APP_ID,
+      coverUrl: '',
+      heroBannerUrl: '',
+      accentColor: 'emerald',
+      estimatedHours: '',
+      missablesInfo: '',
+      difficultyInfo: '',
+      genreTags: '',
+      contentLanguage: 'de',
+      steamGenres: [],
+      totalCheckableItems: 0,
+      checkedItemsCount: 0,
+      progressPercent: 0,
+      tabs: [],
+      checkedItemKeys: [],
+      language: 'de',
+      translation: { language: 'de', sourceLanguage: 'de', state: 'original', totalTabs: 0, translatedTabs: 0, running: false, error: null, providerMessage: null },
+    }
+  }
+  if (pathname === '/api/live/achievements') {
+    return {
+      game: {
+        appId: GAME_APP_ID,
+        name: 'Bravo',
+        headerImage: '',
+        backgroundImage: '',
+        isRunning: false,
+        playtimeForeverMinutes: 0,
+        playtime2WeeksMinutes: 0,
+        formattedPlaytimeTotal: '',
+        formattedPlaytimeRecent: '',
+        formattedLastPlayed: '',
+        linkedGuideSlug: 'game-2',
+      },
+      achievements,
+      rarity: { state: 'ok', fetchedAt: null, message: null, detail: null },
+      totalCount: 4,
+      achievedCount: 1,
+      remainingCount: 3,
+      progressPercentage: 25,
+      is100Percent: false,
+      platinum: { achieved: 0, total: 0 },
+      gold: { achieved: 0, total: 2 },
+      silver: { achieved: 0, total: 1 },
+      bronze: { achieved: 1, total: 1 },
+      latestAchievement: null,
+      syncedGuideItemsCount: 0,
+    }
+  }
+  if (pathname === '/api/games/game-2/stats') {
+    return {
+      appId: GAME_APP_ID,
+      releaseDate: null,
+      comingSoon: false,
+      developers: [],
+      publishers: [],
+      genres: [],
+      metacriticScore: null,
+      achievementsTotal: 4,
+      reviewScoreDesc: null,
+      reviewTotal: null,
+      reviewPositive: null,
+      reviewPercentPositive: null,
+      currentPlayers: null,
+      news: [],
+      latestUpdate: null,
+      player: {
+        playtimeHours: 3,
+        playtime2WeeksHours: 1,
+        lastPlayed: null,
+        achievementsUnlocked: 1,
+        achievementsTotal: 4,
+        progressPercent: 25,
+        rarestUnlockedName: null,
+        rarestUnlockedPercent: null,
+        firstUnlock: null,
+        lastUnlock: null,
+      },
+    }
+  }
+  if (pathname === '/api/games/game-2/series') {
+    const game = (igdbId: number, over: Record<string, unknown>) => ({
+      igdbId,
+      name: `Series game ${igdbId}`,
+      coverUrl: null,
+      releaseYear: 2020 + igdbId,
+      steamAppId: 2000 + igdbId,
+      owned: true,
+      inVault: true,
+      slug: `series-${igdbId}`,
+      trophiesUnlocked: 5,
+      trophiesTotal: 20,
+      isCurrent: false,
+      ...over,
+    })
+    return { name: 'Test series', source: 'collection', games: [game(1, {}), game(2, { isCurrent: true, slug: 'game-2', trophiesUnlocked: 1, trophiesTotal: 4 })] }
+  }
+  if (pathname === '/api/steam/library') {
+    const owned = (appId: number, name: string, unlocked: number, total: number) => ({
+      appId,
+      name,
+      playtimeHours: 5,
+      coverUrl: '',
+      heroBannerUrl: '',
+      headerImageUrl: '',
+      alreadyInVault: true,
+      existingSlug: `game-${appId - 1000}`,
+      isFavorite: true,
+      lastPlayedAt: null,
+      trophiesUnlocked: unlocked,
+      trophiesTotal: total,
+    })
+    return { resolvedSteamId: '1', totalGames: 2, games: [owned(1001, 'Alpha', 10, 10), owned(1002, 'Bravo', 3, 12)] }
+  }
+  if (pathname === '/api/live/pins') return { appId: GAME_APP_ID, apiNames: ['a2', 'a3', 'a1'], max: 10 }
+  if (pathname === '/api/guide/topics') return []
+  if (pathname === '/api/steam/library/summary') {
+    return { libraryGameCount: 2, gamesWithAchievements: 2, trophiesUnlocked: 13, trophiesTotal: 22, perfectGames: 1, scanning: false, scanDone: 2, scanTotal: 2 }
+  }
+  return null
+}

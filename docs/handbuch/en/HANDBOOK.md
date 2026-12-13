@@ -611,7 +611,7 @@ scale with five steps applies:
 (The app shows these names in the language you chose.)
 
 The **colour** of a trophy (gold, silver, bronze) follows the same share, but with its own limits: **gold** is held by at
-most 10 % of players, **silver** by at most 50 %, **bronze** by more than 50 %. **Platinum** is what you get when you own
+most 20 % of players, **silver** by at most 60 %, **bronze** by more than 60 %. **Platinum** is what you get when you own
 every trophy of a game. Story chapters are an exception: achievements earned by completing a numbered story chapter (e.g. "Complete Chapter 5") always count as Bronze, however rare they are worldwide. The rarity label (e.g. "Ultra rare") still shows the real worldwide share. Collection achievements like "Complete all chapters on Hard" are not affected. If Steam provides no share for a trophy, PlatinVault names no rarity step for it and leaves it out of
 the statistics.
 
@@ -764,9 +764,9 @@ In the **Live & Sound** tab of the settings:
   Clicking a position shows a preview right away. With **Full screen** the whole window belongs to the new trophy for the chosen display time: a large trophy in the colour of its tier, name, description, rarity and game – in landscape and in portrait. A click
   anywhere or the Esc key ends the popup early; the next trophy then follows.
 - **Trophy pop-up duration:** a slider below the positions. It sets how long a new achievement stays on screen: whole seconds from 2 to 10, default 5. It applies to the card, the full-screen popup, the previews and the overlay over the game. The full-screen popup closes sooner if you click or press Esc. The platinum moment keeps its own length.
-- **Time bar and unlock time:** along the edge of the card and of the full-screen popup, a thin bar in the colour of the trophy tier runs
-  from full to empty. It shows how long the popup will stay – also in the overlay over the game. If "reduce motion" is switched on in
-  Windows, the bar does not glide but drops once per second. The popup also shows **when** you unlocked the trophy (date and time in
+- **Countdown ring and unlock time:** around the trophy of the card and of the full-screen popup lies a ring in the colour of the trophy
+  tier that runs from full to empty, clockwise from 12 o'clock. It shows how long the popup will stay – also in the overlay over the game.
+  There is no number with it. It runs down smoothly with "reduce motion" switched on in Windows as well. The popup also shows **when** you unlocked the trophy (date and time in
   the language of the app). If Steam gives no usable time, that line is left out.
 - **Show trophy popup:** **Only in the app**, **Only in the game** or **Both** (default). "In the game" means: as an overlay over the
   game – only the Windows program has it (see 11.3). In the browser and on Unraid the two game choices are greyed out; there the popup

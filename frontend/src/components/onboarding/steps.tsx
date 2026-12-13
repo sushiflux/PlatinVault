@@ -33,6 +33,7 @@ import { animationQueue } from '../../utils/animationQueue'
 import { CardMeta, GuideBadge } from '../GameCardParts'
 import { StatTile } from '../GameStatsPanel'
 import { useReadsSteamLocally } from '../../utils/useReadsSteamLocally'
+import { FitText } from '../ui/FitText'
 import { ProgressBar } from '../ui/ProgressBar'
 import { TierIcon } from '../ui/TierIcon'
 import { TROPHY_TIER_COLORS, TrophyCard } from '../TrophyNotification'
@@ -87,7 +88,7 @@ function FakeButton({ className, children }: { className: string; children: Reac
 
 const DEMO_ACHIEVEMENTS: { id: 'bronze' | 'silver' | 'gold'; tier: RarityTier; percent: number }[] = [
   { id: 'bronze', tier: 'Bronze', percent: 64.2 },
-  { id: 'silver', tier: 'Silver', percent: 14.8 },
+  { id: 'silver', tier: 'Silver', percent: 40.0 },
   { id: 'gold', tier: 'Gold', percent: 2.4 },
 ]
 
@@ -132,12 +133,13 @@ function WelcomeVisual() {
         </span>
       </Reveal>
 
-      <Reveal i={1} className="pv-card space-y-2 !p-4">
+      {/* The progress line lies on the card's bottom edge, edge to edge, like on the real cards (base.css .pv-bar-edge) */}
+      <Reveal i={1} className="pv-card pv-bar-host space-y-2 !p-4">
         <div className="flex items-center justify-between text-xs font-semibold">
           <span style={{ color: 'var(--text-secondary)' }}>{t('steps.welcome.visual.progress')}</span>
           <span style={{ color: 'var(--accent-emerald)' }}>{t('steps.welcome.visual.progressValue')}</span>
         </div>
-        <ProgressBar percent={60} label={t('steps.welcome.visual.progress')} />
+        <ProgressBar className="pv-bar-edge" percent={60} label={t('steps.welcome.visual.progress')} />
       </Reveal>
 
       <Reveal i={2} className="space-y-2">
@@ -179,9 +181,7 @@ function AddGamesVisual() {
           aria-hidden="true"
         >
           <IconDeviceGamepad2 size={20} className="shrink-0" style={{ color: 'var(--accent-crystal)' }} />
-          <span className="min-w-0 flex-1 truncate text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-            Elden Ring
-          </span>
+          <FitText text="Elden Ring" lines={1} className="min-w-0 flex-1 text-sm font-semibold leading-tight text-[color:var(--text-primary)]" />
           <span className="shrink-0 text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
             {t('steps.games.visual.starRow')}
           </span>
@@ -201,7 +201,7 @@ function AddGamesVisual() {
 
       <Reveal i={2}>
         <div
-          className="mx-auto w-full max-w-[16.5rem] overflow-hidden"
+          className="pv-bar-host mx-auto w-full max-w-[16.5rem]"
           style={{
             background: 'var(--bg-surface)',
             border: '1px solid var(--border-subtle)',
@@ -248,7 +248,7 @@ function AddGamesVisual() {
                 <span style={{ color: 'var(--text-secondary)' }}>{t('steps.games.visual.progress')}</span>
                 <span style={{ color: 'var(--accent-emerald)' }}>{t('steps.games.visual.progressValue')}</span>
               </div>
-              <ProgressBar percent={30} label={t('steps.games.visual.progress')} />
+              <ProgressBar className="pv-bar-edge" percent={30} label={t('steps.games.visual.progress')} />
             </div>
           </div>
         </div>

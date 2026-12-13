@@ -437,7 +437,7 @@ const game = {
   },
 
   builder: {
-    title: 'Guide-Baukasten · {{game}}',
+    title: 'Guide-Baukasten',
     intro: 'Die KI hat das Spiel analysiert – passende Themen sind angehakt. Anpassen oder direkt recherchieren.',
     analysisFailed: 'Analyse fehlgeschlagen: {{reason}}',
     researchFailed: 'Recherche fehlgeschlagen: {{reason}}',

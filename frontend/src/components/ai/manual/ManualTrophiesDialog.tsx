@@ -7,6 +7,7 @@ import type { ManualTrophyCheckDto, ManualTrophyResearchResultDto, RarityTier, T
 import { describeError } from '../../../utils/apiErrorText'
 import { useConfirm } from '../../ui/ConfirmDialog'
 import { ErrorDetails } from '../../ui/ErrorDetails'
+import { GameTitleLine } from '../../ui/GameTitleLine'
 import { TierIcon } from '../../ui/TierIcon'
 import { AnswerBox } from './AnswerBox'
 import { PromptBox } from './PromptBox'
@@ -132,9 +133,7 @@ export function ManualTrophiesDialog({ slug, gameTitle, kind, include, replacing
           <div className="min-w-0">
             <h2 id="manual-trophies-title" className="flex items-center gap-2 text-base font-extrabold" style={{ color: 'var(--text-primary)' }}>
               <IconTrophy size={20} className="shrink-0" style={{ color: 'var(--accent-crystal)' }} aria-hidden="true" />
-              <span className="min-w-0 break-words">
-                {factsOnly ? t('manual.trophies.titleFacts') : t(`manual.trophies.title.${kind}`)} · {gameTitle}
-              </span>
+              <GameTitleLine label={factsOnly ? t('manual.trophies.titleFacts') : t(`manual.trophies.title.${kind}`)} game={gameTitle} />
             </h2>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               {t('manual.trophies.step')}

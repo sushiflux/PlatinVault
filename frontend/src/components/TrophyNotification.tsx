@@ -151,12 +151,16 @@ interface TrophyCardProps {
   fluid?: boolean
   // Build the trophy up and stagger the text in; off = the finished card right away
   animated?: boolean
-  // The popup's total visible time: draws the thin time bar along the bottom edge that runs out in exactly that time. None = no bar (tour).
+  // The popup's total visible time: draws the countdown ring around the trophy that runs out in exactly that time. None = no ring (tour).
   countdownMs?: number
 }
 
-// The card itself: the light trophy popup (surface, hairline frame, the thin tier line at the left edge and the thin time line along the
-// bottom) without any positioning, shared by the live overlay and the tour.
+// The countdown ring around the trophy (user decision 2026-12-13, variant "Ring um den Pokal"): 68 px across, 5 px thick
+const POPUP_RING_DIAMETER = '4.25rem'
+const POPUP_RING_STROKE = '5px'
+
+// The card itself: the light trophy popup (surface, hairline frame, the thin tier line at the left edge, the countdown ring around the trophy)
+// without any positioning, shared by the live overlay and the tour.
 // Its footprint never changes: the trophy slot, the icon and the four text lines (tier, name, description, unlock time) have fixed room.
 export function TrophyCard({ achievement, fluid = false, animated = true, countdownMs }: TrophyCardProps) {
   const { t } = useTranslation('live')
@@ -188,7 +192,7 @@ export function TrophyCard({ achievement, fluid = false, animated = true, countd
         width: fluid ? undefined : 'min(420px, calc(100vw - 56px))',
       }}
     >
-      {/* The trophy builds itself up in its own slot */}
+      {/* The trophy builds itself up in its own slot; the countdown ring (above the trophy) is centred on it and reaches past the slot (popup.css makes the room) */}
       <div className="pv-popup-trophy relative h-[3.6rem] w-[3.2rem] shrink-0">
         <TierTrophy
           tier={tier}
@@ -200,6 +204,15 @@ export function TrophyCard({ achievement, fluid = false, animated = true, countd
           burstRadius={44}
           className="relative h-full w-full"
         />
+        {countdownMs !== undefined && (
+          <PopupCountdown
+            key={`${achievement.apiName}-${achievement.unlockTime ?? ''}-${countdownMs}`}
+            durationMs={countdownMs}
+            color={`var(--tier-${tier.toLowerCase()})`}
+            diameter={POPUP_RING_DIAMETER}
+            strokeWidth={POPUP_RING_STROKE}
+          />
+        )}
       </div>
 
       {achievement.iconUrl && !icon.failed ? (
@@ -239,14 +252,8 @@ export function TrophyCard({ achievement, fluid = false, animated = true, countd
         </motion.div>
       </div>
 
-      {countdownMs !== undefined && (
-        <PopupCountdown
-          key={`${achievement.apiName}-${achievement.unlockTime ?? ''}-${countdownMs}`}
-          durationMs={countdownMs}
-          color={`var(--tier-${tier.toLowerCase()})`}
-          style={{ insetInlineStart: '1.25rem', insetInlineEnd: '1rem', insetBlockEnd: 0, blockSize: '2px' }}
-        />
-      )}
+      {/* The edge layer (popup.css): the tier line (its ::before) sits flush on the card's left edge, frame included */}
+      <span className="pv-popup-edge" aria-hidden="true" />
     </div>
   )
 }

@@ -26,7 +26,8 @@ interface PinCardProps {
 }
 
 /**
- * One pinned achievement: icon, name, tier icon and - for a counter achievement - a progress bar with "312 / 500". The card has a fixed size
+ * One pinned achievement: icon, name, tier icon and - for a counter achievement - the count "312 / 500" with a progress line on the card's
+ * bottom edge, edge to edge (.pv-bar-edge: out of the flow, the card clips it with its radius). The card has a fixed size
  * (the line under the name is always there: counter, "Noch offen" or "Geschafft"), so live counter updates and the unlock change nothing around
  * it. Unlocked = gold card with a check. A click opens the detail dialog (guide tip, note). The x removes the pin (not on a card that is
  * already leaving because the server removed it after the unlock).
@@ -95,7 +96,7 @@ export function PinCard({ entry, placement, onOpen, onRemove }: PinCardProps) {
                 <span className="pv-pin-counter">
                   <span className="pv-pin-counter-text">{counterText}</span>
                   <span
-                    className="pv-pin-bar"
+                    className="pv-pin-bar pv-bar-edge"
                     role="progressbar"
                     aria-label={t('pins.card.progress')}
                     aria-valuemin={0}

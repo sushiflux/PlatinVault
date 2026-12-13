@@ -27,7 +27,7 @@ import { PlatformBadge } from './platform/PlatformBadge'
 import { RatingStrip } from './RatingStrip'
 import { PlayButton } from './launch/PlayButton'
 import type { LaunchTarget } from './launch/LaunchProvider'
-import { ClampedText } from './ui/ClampedText'
+import { FitText } from './ui/FitText'
 import { LangStack } from './ui/LangStack'
 import { ProgressBar } from './ui/ProgressBar'
 import { TierIcon } from './ui/TierIcon'
@@ -142,7 +142,7 @@ export function TileContainer({ density, children }: { density: TileDensity; chi
   const { t } = useTranslation('dashboard')
   if (density <= 1) {
     return (
-      <div className="pv-dl" data-text={density === 0 ? 'true' : undefined}>
+      <div className="pv-dl" data-text={density === 0 ? 'true' : undefined} data-density={density}>
         {/* The column heads are for the eye; every value carries its own name for screen readers */}
         <div className="pv-dl-head" aria-hidden="true">
           <div className="pv-dl-grid">
@@ -497,7 +497,8 @@ function TrophyCell({ platinum, text, percent }: { platinum: boolean; text: stri
   )
 }
 
-// The trophy line of a card: label (gold trophy; "Platin" for a finished game), the count on the right, and the thin progress line below
+// The trophy line of a card: label (gold trophy; "Platin" for a finished game) and the count on the right inside the padded text, and the thin
+// progress line on the card's bottom edge, edge to edge (.pv-bar-edge: out of the flow, the card clips it with its radius).
 // In the compact cards (150-250 px wide) the label is left to the icon and screen readers (the line and the count say the rest).
 function TileProgress({
   platinum,
@@ -525,7 +526,7 @@ function TileProgress({
         </span>
         <span className="pv-tile-prog-v">{text}</span>
       </div>
-      <ProgressBar percent={value} label={t('card.trophyProgress')} overlay={platinum ? <PlatinumLineFx seed={seed} /> : undefined} />
+      <ProgressBar className="pv-bar-edge" percent={value} label={t('card.trophyProgress')} overlay={platinum ? <PlatinumLineFx seed={seed} /> : undefined} />
     </div>
   )
 }
@@ -572,7 +573,7 @@ export function GameTile({ game, density, onToggleFavorite }: GameTileProps) {
             {density === 0 && badge}
             <div className="flex min-w-0 flex-col">
               <Link to={href} className="pv-dl-link">
-                <TruncatedText text={game.title} wrapperClassName="pv-dl-linktext" />
+                <FitText text={game.title} className="pv-dl-name" lines="css" />
               </Link>
               {density === 1 && (
                 <div className="pv-dl-sub">
@@ -620,9 +621,8 @@ export function GameTile({ game, density, onToggleFavorite }: GameTileProps) {
       <Link to={href} aria-labelledby={`${titleId} ${platformId}`} className="pv-tile-link">
         {/* Title first, then the genres as one calm line; both are one line, so every card has the same head */}
         <div className="pv-tile-head">
-          <h3 id={titleId} className="pv-tile-title">
-            <ClampedText text={game.title} />
-          </h3>
+          {/* The whole name, never cut: two lines at most, a longer name gets a smaller font (user rule 2026-12-13) */}
+          <FitText as="h3" id={titleId} className="pv-tile-title" text={game.title} lines={2} />
           {/* The cover (and the chip on it) is hidden from screen readers: the link names the platform here */}
           <span id={platformId} className="sr-only">
             {t(`common:platforms.${platformLabelKey(platform, game.platformVariant)}`)}
@@ -744,11 +744,11 @@ export function LibraryTile({ game, density, busy, onToggleFavorite }: LibraryTi
             <div className="flex min-w-0 flex-col">
               {game.existingSlug ? (
                 <Link to={`/games/${game.existingSlug}`} className="pv-dl-link">
-                  <TruncatedText text={game.name} wrapperClassName="pv-dl-linktext" />
+                  <FitText text={game.name} className="pv-dl-name" lines="css" />
                 </Link>
               ) : (
                 <span className="pv-dl-link pv-dl-link--plain">
-                  <TruncatedText text={game.name} wrapperClassName="pv-dl-linktext" />
+                  <FitText text={game.name} className="pv-dl-name" lines="css" />
                 </span>
               )}
               {density === 1 && <div className="pv-dl-sub">{badge}</div>}
@@ -792,9 +792,7 @@ export function LibraryTile({ game, density, busy, onToggleFavorite }: LibraryTi
         'pv-tile-link',
         <>
           <div className="pv-tile-head">
-            <h3 id={titleId} className="pv-tile-title">
-              <ClampedText text={game.name} />
-            </h3>
+            <FitText as="h3" id={titleId} className="pv-tile-title" text={game.name} lines={2} />
           </div>
           {large ? <CardFacts facts={facts} /> : density === 3 ? <CompactFacts facts={facts} /> : null}
           {/* The line and the thin progress line are always there (the figure is "…" while the library is evaluated) */}

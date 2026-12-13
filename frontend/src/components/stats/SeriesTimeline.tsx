@@ -3,6 +3,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { IconBooks, IconCheck, IconDeviceGamepad2, IconStack2 } from '@tabler/icons-react'
 import type { GameSeriesDto, GameSeriesGameDto } from '../../api/types'
+import { FitText } from '../ui/FitText'
 import { Tooltip } from '../ui/Tooltip'
 import { ChartCard } from './chartKit'
 
@@ -48,7 +49,7 @@ function SeriesTile({ game, last }: { game: GameSeriesGameDto; last: boolean }) 
   const hasTrophies = game.trophiesTotal !== null && game.trophiesTotal > 0 && game.trophiesUnlocked !== null
   const pct = hasTrophies ? Math.min(100, ((game.trophiesUnlocked ?? 0) / (game.trophiesTotal ?? 1)) * 100) : 0
   const body = (
-    <div className="flex w-[8.75rem] flex-none flex-col" data-current={game.isCurrent ? 'true' : undefined}>
+    <div className="pv-viz-tile flex w-[8.75rem] flex-none flex-col" data-current={game.isCurrent ? 'true' : undefined}>
       {/* rail: the dot sits on a hairline that runs on to the next game */}
       <div className="relative mb-2 flex h-4 items-center gap-2">
         <span
@@ -70,9 +71,8 @@ function SeriesTile({ game, last }: { game: GameSeriesGameDto; last: boolean }) 
       >
         <Cover game={game} />
       </div>
-      <div className="mt-2 line-clamp-2 h-[2.5em] overflow-hidden text-sm font-bold leading-tight" style={{ color: 'var(--viz-ink)' }}>
-        {game.name}
-      </div>
+      {/* The name of the game whole, never cut: a box of two lines, a longer name gets a smaller font (user rule 2026-12-13) */}
+      <FitText text={game.name} fitHeight className="pv-viz-name mt-2 h-[2.5em] text-sm font-bold leading-tight" />
       <div className="mt-1 min-h-[2.7rem]">
         <div className="flex items-center gap-1 text-xs font-semibold" style={{ color: status.tone === 'none' ? 'var(--viz-ink-3)' : 'var(--viz-ink-2)' }}>
           {status.tone === 'vault' && <IconCheck size={13} aria-hidden="true" />}
@@ -81,8 +81,9 @@ function SeriesTile({ game, last }: { game: GameSeriesGameDto; last: boolean }) 
         </div>
         {hasTrophies && (
           <div className="mt-1.5">
-            <div className="h-1.5 overflow-hidden rounded-sm" style={{ background: 'var(--viz-track)' }}>
-              <div className="h-full rounded-sm" style={{ width: `${pct}%`, background: 'var(--viz-1)' }} />
+            {/* Square ends: the line runs the full width of its column (cover width), no rounding */}
+            <div className="pv-viz-mini h-1.5 overflow-hidden" style={{ background: 'var(--viz-track)' }}>
+              <div className="h-full" style={{ width: `${pct}%`, background: 'var(--viz-1)' }} />
             </div>
             <div className="mt-0.5 text-xs" style={{ color: 'var(--viz-ink-3)' }}>
               {t('series.trophies', { unlocked: game.trophiesUnlocked ?? 0, total: game.trophiesTotal ?? 0 })}

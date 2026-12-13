@@ -22,6 +22,7 @@ import { useFormat } from '../../i18n/format'
 import { describeError } from '../../utils/apiErrorText'
 import { platformLabelKey } from '../../utils/platforms'
 import { ErrorBlock } from '../ui/ErrorBlock'
+import { FitText } from '../ui/FitText'
 import { ReservedText } from '../ui/ReservedText'
 import { MAX_SEARCH_LENGTH, parseSearchInput, type SearchInput } from './addGameRules'
 
@@ -203,7 +204,7 @@ export function IgdbSearch({ query, onQuery, picked, onPick, onClearPick, onWith
                     <button type="button" className="pv-igdb-hit" disabled={disabled} onClick={() => onPick(hit)} aria-label={t('dashboard:addGame.search.pick', { name: hit.name })}>
                       <Thumb url={hit.coverUrl} className="pv-igdb-thumb" />
                       <span className="pv-igdb-hit-text">
-                        <span className="pv-igdb-hit-name">{hit.name}</span>
+                        <FitText text={hit.name} className="pv-igdb-hit-name" />
                         <span className="pv-igdb-hit-meta">{hitLine(hit, t)}</span>
                         {hit.existing.length > 0 && (
                           <span className="pv-igdb-hit-have">
@@ -300,7 +301,7 @@ export function IgdbPicked({ hit, game, failure, onChange }: IgdbPickedProps) {
     <section className="pv-igdb-picked" aria-label={t('dashboard:addGame.picked.region')}>
       <Thumb url={game?.coverUrl ?? hit.coverUrl} className="pv-igdb-cover" />
       <div className="pv-igdb-picked-body">
-        <h3 className="pv-igdb-picked-name">{hit.name}</h3>
+        <FitText as="h3" text={hit.name} className="pv-igdb-picked-name" />
         <dl className="pv-igdb-facts">
           {released && (
             <Fact icon={<IconCalendar size={16} />} label={t('dashboard:addGame.picked.released')}>

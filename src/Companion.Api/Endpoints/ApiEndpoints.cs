@@ -480,7 +480,7 @@ public static class ApiEndpoints
             var pct = tier switch
             {
                 "Bronze" => 64.2,
-                "Silver" => 14.8,
+                "Silver" => 40.0,
                 _ => 2.4
             };
 

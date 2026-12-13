@@ -23,7 +23,7 @@ import {
 import { fetchGameDetail } from '../../api/client'
 import { failedChapterTabs } from '../ai/FailedChapter'
 import { Tooltip } from '../ui/Tooltip'
-import { TruncatedText } from '../ui/TruncatedText'
+import { FitText } from '../ui/FitText'
 import { ChapterTrailing } from './ChapterMarks'
 import { RailGroupFlyout } from './RailGroupFlyout'
 import {
@@ -160,7 +160,7 @@ export function ShellNav({ rail: railWanted, onToggleRail, drawer, onCloseDrawer
         {!rail && (
           <div className="pv-snav-game">
             <Cover url={openGame?.coverUrl} large />
-            {title ? <TruncatedText text={title} className="pv-snav-game-title" wrapperClassName="flex min-w-0 flex-1" /> : <span className="pv-ni-skel pv-snav-game-skel" aria-hidden="true" />}
+            {title ? <FitText text={title} className="pv-snav-game-title" lines={2} /> : <span className="pv-ni-skel pv-snav-game-skel" aria-hidden="true" />}
           </div>
         )}
         <Tooltip label={toggleLabel} side={rail ? 'right' : 'bottom'}>

@@ -64,75 +64,109 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const bar = (root: ParentNode) => root.querySelector<HTMLElement>('[data-popup-countdown-bar]')
+const arc = (root: ParentNode) => root.querySelector<SVGCircleElement>('[data-popup-countdown-arc]')
 const track = (root: ParentNode) => root.querySelector<HTMLElement>('[data-popup-countdown]')
+const RING = { diameter: '68px', strokeWidth: '5px' }
 
 describe('PopupCountdown', () => {
-  it('runs smoothly and linearly for the given time, and is hidden from screen readers', () => {
-    const { container } = render(<PopupCountdown durationMs={7000} color="#fbbf24" />)
+  it('is a ring that runs smoothly and linearly for the given time, and is hidden from screen readers', () => {
+    const { container } = render(<PopupCountdown durationMs={7000} color="#fbbf24" {...RING} />)
     expect(track(container)!.getAttribute('aria-hidden')).toBe('true')
     expect(track(container)!.dataset.durationMs).toBe('7000')
-    expect(bar(container)!.style.getPropertyValue('--pv-countdown')).toBe('7000ms')
-    expect(bar(container)!.style.transformOrigin).toBe('0% 50%')
-    // The smooth linear keyframe class is always active (no abrupt 1s step jumps)
-    expect(bar(container)!.classList.contains('pv-countdown-bar')).toBe(true)
+    // Out of the flow and centred on its parent (the trophy), sized by the caller
+    expect(track(container)!.className).toContain('absolute')
+    expect(track(container)!.style.width).toBe('68px')
+    expect(track(container)!.style.aspectRatio).toBe('1 / 1')
+    expect(track(container)!.style.left).toBe('50%')
+    expect(track(container)!.style.top).toBe('50%')
+    expect(track(container)!.style.getPropertyValue('--pv-ring-w')).toBe('5px')
+    expect(track(container)!.style.getPropertyValue('--pv-ring-color')).toBe('#fbbf24')
+    // A track ring behind the arc, no number anywhere
+    expect(container.querySelectorAll('circle')).toHaveLength(2)
+    expect(track(container)!.style.getPropertyValue('--pv-ring-backing')).toBe('')
+    expect(container.textContent).toBe('')
+    // The arc is one stroke of normalised length 1 (the sweep is a dash offset 0 -> 1) and the smooth linear keyframe class is always active
+    expect(arc(container)!.getAttribute('pathLength')).toBe('1')
+    expect(arc(container)!.style.getPropertyValue('--pv-countdown')).toBe('7000ms')
+    expect(arc(container)!.getAttribute('class')).toContain('pv-countdown-arc')
+  })
+
+  it('only sets its own track colour when one is given (otherwise the calm --track colour of the theme is used)', () => {
+    const plain = render(<PopupCountdown durationMs={4000} color="red" {...RING} />)
+    expect(track(plain.container)!.style.getPropertyValue('--pv-ring-track')).toBe('')
+    plain.unmount()
+    const tinted = render(<PopupCountdown durationMs={4000} color="red" track="#fbbf2433" {...RING} />)
+    expect(track(tinted.container)!.style.getPropertyValue('--pv-ring-track')).toBe('#fbbf2433')
   })
 
   it('keeps the smooth linear glide even when reduced motion is active, without whole-second jumps', () => {
     motionPrefs.reduce = true
-    const { container } = render(<PopupCountdown durationMs={4000} color="#fbbf24" />)
-    expect(bar(container)!.classList.contains('pv-countdown-bar')).toBe(true)
-    expect(bar(container)!.style.getPropertyValue('--pv-countdown')).toBe('4000ms')
+    const { container } = render(<PopupCountdown durationMs={4000} color="#fbbf24" {...RING} />)
+    expect(arc(container)!.getAttribute('class')).toContain('pv-countdown-arc')
+    expect(arc(container)!.style.getPropertyValue('--pv-countdown')).toBe('4000ms')
   })
 
   it('starts a Web Animations API linear glide when element.animate is available and cancels on duration change', () => {
     const cancel = vi.fn()
     const animate = vi.fn(() => ({ cancel }) as unknown as Animation)
-    HTMLElement.prototype.animate = animate
+    Element.prototype.animate = animate
     try {
-      const { rerender } = render(<PopupCountdown durationMs={4000} color="#fbbf24" />)
+      const { rerender } = render(<PopupCountdown durationMs={4000} color="#fbbf24" {...RING} />)
       expect(animate).toHaveBeenCalledWith(
-        [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+        [{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }],
         { duration: 4000, easing: 'linear', fill: 'both' }
       )
-      rerender(<PopupCountdown durationMs={2000} color="#fbbf24" />)
+      rerender(<PopupCountdown durationMs={2000} color="#fbbf24" {...RING} />)
       expect(cancel).toHaveBeenCalledTimes(1)
       expect(animate).toHaveBeenLastCalledWith(
-        [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+        [{ strokeDashoffset: 0 }, { strokeDashoffset: 1 }],
         { duration: 2000, easing: 'linear', fill: 'both' }
       )
     } finally {
       // @ts-expect-error remove test stub
-      delete HTMLElement.prototype.animate
+      delete Element.prototype.animate
     }
   })
 })
 
 describe('the countdown in the popups', () => {
-  it('card: the bar takes the popup duration (default 5 s) and does not touch the card', () => {
+  it('card: the ring takes the popup duration (default 5 s), sits in the trophy slot and does not touch the card', () => {
     const { container } = render(<TrophyNotification achievement={achievement} />)
     expect(track(container)!.dataset.durationMs).toBe('5000')
-    // Out of the flow: absolute, so it cannot change the size of the card
+    // Out of the flow: absolute, so it cannot change the size of the card; centred on the trophy (68 px, 5 px thick), not on the card edge
     expect(track(container)!.className).toContain('absolute')
+    expect(track(container)!.parentElement!.classList.contains('pv-popup-trophy')).toBe(true)
+    expect(track(container)!.style.width).toBe('4.25rem')
+    expect(track(container)!.style.getPropertyValue('--pv-ring-w')).toBe('5px')
+    // The edge layer is left with the tier line only
+    expect(container.querySelector('.pv-popup-edge')!.children).toHaveLength(0)
   })
 
   it.each([2000, 8000, 10000])('card: follows the chosen duration %i ms', (ms) => {
     const { container } = render(<TrophyNotification achievement={achievement} visibleMs={ms} />)
     expect(track(container)!.dataset.durationMs).toBe(String(ms))
-    expect(bar(container)!.style.getPropertyValue('--pv-countdown')).toBe(`${ms}ms`)
+    expect(arc(container)!.style.getPropertyValue('--pv-countdown')).toBe(`${ms}ms`)
   })
 
   it('card: uses the colour of the tier', () => {
     const { container } = render(<TrophyNotification achievement={{ ...achievement, rarityTier: 'Bronze' }} />)
-    // The tier's own colour token (the bronze one), not a fixed hex value: the line follows the theme
-    expect(bar(container)!.style.background).toBe('var(--tier-bronze)')
+    // The tier's own colour token (the bronze one), not a fixed hex value: the ring follows the theme
+    expect(track(container)!.style.getPropertyValue('--pv-ring-color')).toBe('var(--tier-bronze)')
   })
 
-  it('full screen: bar along the bottom edge for the given time; none without a time; click still ends it early', () => {
+  it('full screen: ring around the big trophy for the given time; none without a time; click still ends it early', () => {
     const onDismiss = vi.fn()
     const { container, rerender } = render(<FullscreenAchievement achievement={achievement} onDismiss={onDismiss} visibleMs={6000} />)
     expect(track(container)!.dataset.durationMs).toBe('6000')
-    expect(track(container)!.style.insetBlockEnd).toMatch(/^0/)
+    // Centred on the trophy and scaled with it (26 % wider), in the tier's border colour with a faint tint of it as the track
+    expect(track(container)!.style.width).toBe('126%')
+    expect(track(container)!.style.getPropertyValue('--pv-ring-color')).toBe('#fbbf24')
+    expect(track(container)!.style.getPropertyValue('--pv-ring-track')).toBe('#fbbf2433')
+    // The dark rim under the ring (for the stage a light page shines through) is only drawn here
+    expect(track(container)!.style.getPropertyValue('--pv-ring-backing')).toBe('rgba(2, 6, 23, 0.6)')
+    expect(container.querySelectorAll('circle')).toHaveLength(3)
+    // Nothing of the old time bar is left along the window's bottom edge
+    expect(container.querySelectorAll('[data-popup-countdown]')).toHaveLength(1)
     fireEvent.click(container.querySelector('[data-fullscreen-achievement]')!)
     expect(onDismiss).toHaveBeenCalledTimes(1)
     fireEvent.keyDown(document, { key: 'Escape' })

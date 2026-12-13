@@ -1557,7 +1557,8 @@ public sealed partial class SteamLiveTrackerService(
         return list;
     }
 
-    // Trophy tier from Steam's worldwide share (user decision 2026-11-04: gold up to and including 10 %, silver up to and including 50 %; was 5 % / 25 %).
+    // Trophy tier from Steam's worldwide share (user decision 2026-12-13: gold up to and including 20 %, silver up to and including 60 %;
+    // was 10 % / 50 % since 2026-11-04, before that 5 % / 25 %).
     // The texts in stats.ts (tiers.ruleGold/ruleSilver/ruleBronze) and the handbook name the same limits.
     // Exception (user decision 2026-11-04): an achievement for completing a numbered story chapter ("Schließe Kapitel 5 ab.",
     // "Complete Chapter 3") is always Bronze, whatever its share - decided by every text the caller has (see ChapterCompletion).
@@ -1565,8 +1566,8 @@ public sealed partial class SteamLiveTrackerService(
     public static string CalculateRarityTier(double globalPercent, string? name = null, string? description = null, string? englishName = null, string? originalDescription = null)
     {
         if (ChapterCompletion.IsChapterCompletion(name, description, englishName, originalDescription)) return "Bronze";
-        if (globalPercent <= 10.0) return "Gold";
-        if (globalPercent <= 50.0) return "Silver";
+        if (globalPercent <= 20.0) return "Gold";
+        if (globalPercent <= 60.0) return "Silver";
         return "Bronze";
     }
 

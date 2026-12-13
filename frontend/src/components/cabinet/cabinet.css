@@ -155,7 +155,7 @@
 .pv-cab-stats > * + *::before {
   content: '';
   position: absolute;
-  inset-block: 0.3em;
+  inset-block: 0;
   inset-inline-start: 0;
   inline-size: 1px;
   background: var(--border-subtle);
@@ -249,7 +249,7 @@
 .pv-cab-hbtn[aria-expanded='true']::after {
   content: '';
   position: absolute;
-  inset-inline: 28%;
+  inset-inline: 0;
   inset-block-end: 0;
   block-size: 2px;
   background: var(--ind);
@@ -387,7 +387,7 @@
 .pv-cab-light-option[role='radio'][aria-checked='true']::before {
   content: '';
   position: absolute;
-  inset-block: 0.35em;
+  inset-block: 0;
   inset-inline-start: 0;
   inline-size: 2px;
   background: var(--ind);
@@ -1255,31 +1255,26 @@
   position: relative;
 }
 
+/* The name box: ALWAYS the complete name (user rule 2026-12-13). It has the fixed height of two lines (one at the smallest step), so a
+   plaque never changes with its name; nothing is clipped or clamped and a word never breaks or gets a hyphen. FitText lowers the font
+   size inside it until the longest word and the whole name fit (components/ui/FitText.tsx, fit-text.css). */
 .pv-cab-plaque-name {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   /* two lines are always reserved: plaques on one shelf stay the same size */
-  min-block-size: 2.36em;
-  align-content: center;
+  block-size: 2.36em;
   font-size: var(--cab-name);
   font-weight: 600;
   line-height: 1.18;
-  /* even lines, hyphenation per page language, a word breaks only when it does not fit at all (no orphaned letters) */
-  text-wrap: balance;
-  hyphens: auto;
-  overflow-wrap: break-word;
+  hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
-/* Smallest step: ONE line (the script shrinks it a little to fit, then it ends in an ellipsis) */
+/* Smallest step: a plate of one line height; a longer name gets smaller (or two small lines) instead of being cut */
 .pv-cab[data-size='0'] .pv-cab-plaque-name {
-  display: block;
-  min-block-size: 1.25em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  hyphens: none;
+  block-size: 1.25em;
 }
 
 .pv-cab-plaque-date {
@@ -1506,7 +1501,9 @@
   font-weight: 600;
   line-height: 1.25;
   color: #f7e9bd;
-  overflow-wrap: anywhere;
+  /* the name is shown whole: a word never breaks, FitText makes the text smaller when a word is wider than the panel */
+  hyphens: none;
+  overflow-wrap: normal;
 }
 
 .pv-cab-info-date {
