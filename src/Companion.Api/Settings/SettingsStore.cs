@@ -208,6 +208,35 @@ public sealed class SettingsStore(CompanionDbContext db, SecretStore secrets, St
         return v is not null && PinsAfterUnlockModes.Contains(v) ? v : null;
     }
 
+    /// <summary>
+    /// Which running Steam games get live unlock detection and trophy pop-ups (user decision 2026-12-14): "all" (default, also for
+    /// existing installations: a missing row means "all") = every running Steam game, in the vault or not; "vault" = only games that
+    /// have a row in the vault (the star "IsFavorite" does not matter). Read by <see cref="Services.LiveTrackingGate"/>.
+    /// </summary>
+    public const string KeyPopupScope = "live.popup_scope";
+
+    public const string PopupScopeAll = "all";
+
+    public const string PopupScopeVault = "vault";
+
+    public static readonly string[] PopupScopes = [PopupScopeAll, PopupScopeVault];
+
+    public const string DefaultPopupScope = PopupScopeAll;
+
+    /// <summary>The known scope for a submitted or stored value (trimmed, case-insensitive), or null when it is not one of <see cref="PopupScopes"/>.</summary>
+    public static string? NormalizePopupScope(string? value)
+    {
+        var v = value?.Trim().ToLowerInvariant();
+        return v is not null && PopupScopes.Contains(v) ? v : null;
+    }
+
+    /// <summary>The stored scope ("all" when nothing or an unknown value is stored).</summary>
+    public static async Task<string> ReadPopupScopeAsync(CompanionDbContext db, CancellationToken ct = default)
+    {
+        var stored = await db.AppSettings.AsNoTracking().Where(x => x.Key == KeyPopupScope).Select(x => x.Value).FirstOrDefaultAsync(ct);
+        return NormalizePopupScope(stored) ?? DefaultPopupScope;
+    }
+
     /// <summary>Visual design of the UI: "light" (default, the light redesign) or "classic" (the earlier look). Only the look switches, never the structure.</summary>
     public const string KeyUiDesign = "ui.design";
 
@@ -280,6 +309,7 @@ public sealed class SettingsStore(CompanionDbContext db, SecretStore secrets, St
         var popupTarget = NormalizePopupTarget(all.GetValueOrDefault(KeyPopupTarget)) ?? DefaultPopupTarget;
         var popupSeconds = ParsePopupSeconds(all.GetValueOrDefault(KeyPopupSeconds));
         var pinsAfterUnlock = NormalizePinsAfterUnlock(all.GetValueOrDefault(KeyPinsAfterUnlock)) ?? DefaultPinsAfterUnlock;
+        var popupScope = NormalizePopupScope(all.GetValueOrDefault(KeyPopupScope)) ?? DefaultPopupScope;
         var uiDesign = NormalizeUiDesign(all.GetValueOrDefault(KeyUiDesign)) ?? DefaultUiDesign;
         var uiLanguage = NormalizeUiLanguage(all.GetValueOrDefault(KeyUiLanguage));
         var language = all.GetValueOrDefault(KeyLanguage, "german");
@@ -341,7 +371,8 @@ public sealed class SettingsStore(CompanionDbContext db, SecretStore secrets, St
             SteamLocal: steamLocal is null ? null : SteamLocalInfo.Settings(steamLocal),
             PinsAfterUnlock: pinsAfterUnlock,
             PopupSeconds: popupSeconds,
-            UiDesign: uiDesign
+            UiDesign: uiDesign,
+            PopupScope: popupScope
         );
     }
 
@@ -537,6 +568,14 @@ public sealed class SettingsStore(CompanionDbContext db, SecretStore secrets, St
                               ?? throw new SettingsValidationException(ServerTexts.Settings.PinsAfterUnlockInvalid(request.PinsAfterUnlock));
         }
 
+        // Which running games get pop-ups: "all" or "vault" (null = keep what is stored)
+        string? popupScope = null;
+        if (request.PopupScope is not null)
+        {
+            popupScope = NormalizePopupScope(request.PopupScope)
+                         ?? throw new SettingsValidationException(ServerTexts.Settings.PopupScopeInvalid(request.PopupScope));
+        }
+
         // UI design: "light" or "classic" (null = keep what is stored)
         string? uiDesign = null;
         if (request.UiDesign is not null)
@@ -643,6 +682,8 @@ public sealed class SettingsStore(CompanionDbContext db, SecretStore secrets, St
             await UpsertSettingAsync(KeyPopupSeconds, seconds.ToString(CultureInfo.InvariantCulture), ct);
         if (pinsAfterUnlock is not null)
             await UpsertSettingAsync(KeyPinsAfterUnlock, pinsAfterUnlock, ct);
+        if (popupScope is not null)
+            await UpsertSettingAsync(KeyPopupScope, popupScope, ct);
         if (uiDesign is not null)
             await UpsertSettingAsync(KeyUiDesign, uiDesign, ct);
         var languageChanged = false;

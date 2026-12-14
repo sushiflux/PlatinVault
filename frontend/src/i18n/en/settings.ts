@@ -73,6 +73,12 @@ const settings = {
         'In the game = as an overlay over the game, even while PlatinVault runs in the background (windowed or borderless fullscreen; exclusive fullscreen covers every overlay). With “Both” it appears in the game only while the PlatinVault window is not in front. The sound always plays exactly once.',
       onlyDesktop: 'In the game only works with the Windows program – here the popup always appears in the app.',
     },
+    scope: {
+      label: 'Trophy pop-ups for',
+      all: 'Every game you play',
+      vault: 'Only games in PlatinVault',
+      hint: 'With “Every game you play”, pop-ups also appear for games you have not added. “Only games in PlatinVault” shows them only for games in your collection.',
+    },
     preview: {
       name: 'Trophy popup preview',
       description: 'Slider position: {{position}}',

@@ -81,6 +81,7 @@ export function settingsStub(over: Record<string, unknown> = {}) {
     uiLanguage: 'de',
     popupPosition: 'top-right',
     popupTarget: 'app',
+    popupScope: 'all',
     popupSeconds: 10,
     playSounds: false,
     soundVolume: 0.1,

@@ -221,6 +221,9 @@ public static partial class ServerTexts
         public static Msg PinsAfterUnlockInvalid(string value) => Msg.Same(
             $"Verhalten angehefteter Erfolge nach dem Freischalten \"{value}\" ist unbekannt – erlaubt sind \"keep\" und \"remove\". / Behaviour of pinned achievements after unlocking \"{value}\" is unknown – allowed: \"keep\" and \"remove\".");
 
+        public static Msg PopupScopeInvalid(string value) => Msg.Same(
+            $"Umfang der Trophäen-Popups \"{value}\" ist unbekannt – erlaubt sind \"all\" und \"vault\". / Scope of the trophy pop-ups \"{value}\" is unknown – allowed: \"all\" and \"vault\".");
+
         public static Msg UiDesignInvalid(string value) => Msg.Same(
             $"Design \"{value}\" ist unbekannt – erlaubt sind \"light\" und \"classic\". / Design \"{value}\" is unknown – allowed: \"light\" and \"classic\".");
     }

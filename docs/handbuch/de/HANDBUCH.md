@@ -801,6 +801,7 @@ Im Reiter **Live & Sound** der Einstellungen:
 - **Trophäen-Popup anzeigen:** **Nur in der App**, **Nur im Spiel** oder **Beides** (Standard). „Im Spiel“ heißt: als Overlay über dem
   Spiel – das gibt es nur im Windows-Programm (siehe 11.3). Im Browser und auf Unraid sind die beiden Spiel-Wahlen ausgegraut, dort
   erscheint das Popup immer in der App. Der Ton erklingt bei jeder Trophäe **genau einmal**, auch bei „Beides“.
+- **Trophäen-Popups für:** **Jedes gespielte Spiel** (Standard) oder **Nur Spiele in PlatinVault**. Bei „Jedes gespielte Spiel“ erscheinen Popups auch für Steam-Spiele, die du nicht hinzugefügt hast; bei „Nur Spiele in PlatinVault“ nur für Spiele in deiner Sammlung. Die Wahl wird mit **Speichern** übernommen, du bleibst im Reiter.
 - **Sound-Thema:** Kristall, Orchester oder Spieluhr – ein Klick spielt die Probe. Alle Klänge sind eigene Aufnahmen
   echter Instrumente.
 - Lautstärke einstellen, **Sound probehören** und den **Platin-Moment testen**.
@@ -817,7 +818,7 @@ angelegt hast, nennt ein Hinweis nur den Namen – „noch kein Guide vorhanden�
 
 **Trophäen von Hand abgehakt** (Spiele, die du hinzugefügt hast, 6.6) zeigen dasselbe Popup und spielen denselben Ton wie eine Steam-Freischaltung – aber immer nur in den PlatinVault-Fenstern, **nie** im Overlay über dem Spiel, welche Wahl bei **Trophäen-Popup anzeigen** auch steht. Ein Haken wieder wegnehmen bleibt still.
 
-Popups erscheinen für alle Spiele, die in PlatinVault angelegt sind. Ein Popup nennt den Anteil der Spieler, die die Trophäe
+Popups erscheinen je nach Einstellung **Trophäen-Popups für** für jedes gespielte Steam-Spiel oder nur für Spiele, die in PlatinVault angelegt sind. Ein Popup nennt den Anteil der Spieler, die die Trophäe
 haben; seine Farbe (Bronze, Silber, Gold) und seine Bezeichnung folgen der Seltenheit (siehe 6.3).
 
 # 8 PlatinVault Bridge (Server auf einem anderen Rechner)

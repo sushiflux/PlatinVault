@@ -45,6 +45,7 @@ import type {
   AiProviderId,
   AiSelectionMode,
   NotificationPosition,
+  PopupScope,
   PopupTarget,
   ResearchBlocksDto,
   SettingsResponseDto,
@@ -123,6 +124,8 @@ const EMPTY_CONN: ProviderConnectionState = {
   models: [],
 }
 
+const POPUP_SCOPES: readonly PopupScope[] = ['all', 'vault']
+
 // The names of the popup positions are texts: settings:live.positions.<id>. The nine spots form the 3x3 grid;
 // "fullscreen" is the tenth way and has its own tile below the grid.
 const POSITIONS: Exclude<NotificationPosition, 'fullscreen'>[] = [
@@ -200,6 +203,8 @@ export function SettingsModal({ open, notice = null, initialTab, onClose, onSave
     useState<NotificationPosition>('top-right')
   // "Trophäen-Popup anzeigen": in the app, in the game (overlay of the Windows program) or both
   const [popupTarget, setPopupTarget] = useState<PopupTarget>(DEFAULT_POPUP_TARGET)
+  // "Trophäen-Popups für": every game played on Steam or only games in the collection
+  const [popupScope, setPopupScope] = useState<PopupScope>('all')
   // "Anzeigedauer der Trophäen-Popups" (live.popup_seconds): whole seconds, 2..10
   const [popupSeconds, setPopupSeconds] = useState(DEFAULT_POPUP_SECONDS)
   const [autoTranslate, setAutoTranslate] = useState(true)
@@ -328,6 +333,7 @@ export function SettingsModal({ open, notice = null, initialTab, onClose, onSave
         setSoundTheme(normalizeSoundTheme(data.soundTheme))
         setPopupPosition(data.popupPosition || 'top-right')
         setPopupTarget(normalizePopupTarget(data.popupTarget))
+        setPopupScope(data.popupScope === 'vault' ? 'vault' : 'all')
         setPopupSeconds(normalizePopupSeconds(data.popupSeconds))
         setAutoTranslate(data.autoTranslate !== false)
         setAchievementNotes(data.achievementNotesEnabled !== false)
@@ -502,6 +508,7 @@ export function SettingsModal({ open, notice = null, initialTab, onClose, onSave
         soundTheme,
         popupPosition,
         popupTarget,
+        popupScope,
         popupSeconds,
         autoTranslate,
         geminiApiKey: geminiKey.trim() || undefined,
@@ -754,6 +761,28 @@ export function SettingsModal({ open, notice = null, initialTab, onClose, onSave
                         </button>
                       )
                     })}
+                  </div>
+                </SettingsRow>
+
+                {/* "Trophäen-Popups für" (live.popup_scope): every played Steam game or only games in the collection */}
+                <SettingsRow
+                  title={t('live.scope.label')}
+                  titleId="pv-popup-scope-label"
+                  help={<span id="pv-popup-scope-hint">{t('live.scope.hint')}</span>}
+                >
+                  <div className="pv-segmented" role="group" aria-labelledby="pv-popup-scope-label">
+                    {POPUP_SCOPES.map((scope) => (
+                      <button
+                        key={scope}
+                        type="button"
+                        data-popup-scope={scope}
+                        aria-pressed={popupScope === scope}
+                        aria-describedby="pv-popup-scope-hint"
+                        onClick={() => setPopupScope(scope)}
+                      >
+                        {t(`live.scope.${scope}`)}
+                      </button>
+                    ))}
                   </div>
                 </SettingsRow>
 

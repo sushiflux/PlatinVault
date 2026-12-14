@@ -1,20 +1,19 @@
-using Companion.Api.Data;
 using Companion.Api.Endpoints;
 using Companion.Api.Hubs;
 using Companion.Api.Localization;
 using Microsoft.AspNetCore.SignalR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Companion.Api.Services;
 
 /// <summary>
 /// Takes the state the realtime bridge pushes (running game + unlocked achievements read from the local Steam stats file
 /// of the gaming PC), compares it with the previous state and announces new unlocks immediately - without waiting for
-/// Steam's servers. Only games in the vault are announced.
+/// Steam's servers. Which games are announced (every running one, or only games in the vault) is decided by <see cref="LiveTrackingGate"/>.
 /// </summary>
 public sealed class BridgeIngestService(
     SteamLiveTrackerService liveTracker,
     IServiceScopeFactory scopeFactory,
+    LiveTrackingGate trackingGate,
     IHubContext<AchievementHub> hubContext,
     LiveAnnouncer announcer,
     UnlockWatermarkStore watermarks,
@@ -40,7 +39,7 @@ public sealed class BridgeIngestService(
             return;
         }
 
-        if (!await IsTrackedAsync(runningAppId, ct))
+        if (!await trackingGate.IsTrackedAsync(runningAppId, ct))
         {
             return;
         }
@@ -149,12 +148,4 @@ public sealed class BridgeIngestService(
         RarityLabel: SteamLiveTrackerService.CalculateRarityLabel(25.0, hasGlobalPercent: false),
         IsHidden: false,
         UserNote: string.Empty);
-
-    private async Task<bool> IsTrackedAsync(uint appId, CancellationToken ct)
-    {
-        using var scope = scopeFactory.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<CompanionDbContext>();
-        return await db.Games.AsNoTracking().AnyAsync(
-            g => g.SteamAppId == (int)appId, ct);
-    }
 }

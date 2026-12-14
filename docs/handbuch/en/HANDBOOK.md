@@ -771,6 +771,7 @@ In the **Live & Sound** tab of the settings:
 - **Show trophy popup:** **Only in the app**, **Only in the game** or **Both** (default). "In the game" means: as an overlay over the
   game – only the Windows program has it (see 11.3). In the browser and on Unraid the two game choices are greyed out; there the popup
   always appears in the app. The sound plays **exactly once** per trophy, also with "Both".
+- **Trophy pop-ups for:** **Every game you play** (default) or **Only games in PlatinVault**. With "Every game you play", pop-ups also appear for Steam games you have not added; with "Only games in PlatinVault" only for games in your collection. The choice is applied with **Save**, and you stay on the tab.
 - **Sound theme:** crystal, orchestra or music box – one click plays a preview. All sounds are made from real instrument
   recordings.
 - Set the volume, **preview the sound** and **test the platinum moment**.
@@ -787,7 +788,7 @@ notice only names it – "no guide yet".
 
 **Trophies ticked by hand** (games you added, 6.6) show the same popup and play the same sound as a Steam unlock – but only in the PlatinVault windows, **never** in the overlay over the game, whatever **Show trophy popup** is set to. Removing a tick stays silent.
 
-Popups appear for every game that exists in PlatinVault. A popup names the share of players who have the trophy; its colour
+Depending on the setting **Trophy pop-ups for**, popups appear for every Steam game you play or only for games that exist in PlatinVault. A popup names the share of players who have the trophy; its colour
 (bronze, silver, gold) and its name follow the rarity (see 6.3).
 
 # 8 PlatinVault Bridge (server on another machine)

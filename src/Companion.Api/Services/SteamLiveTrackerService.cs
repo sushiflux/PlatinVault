@@ -1274,9 +1274,25 @@ public sealed partial class SteamLiveTrackerService(
         lock (_stateLock)
         {
             _gameInfoCache[(appId, language)] = (info, DateTime.UtcNow);
+            TrimGameInfoCache();
         }
 
         return info;
+    }
+
+    /// <summary>Upper bound of cached game infos: with every running game tracked, a bridge could otherwise grow the cache without limit. Call under <c>_stateLock</c>.</summary>
+    internal const int MaxGameInfoCacheEntries = 256;
+
+    internal int GameInfoCacheCount { get { lock (_stateLock) { return _gameInfoCache.Count; } } }
+
+    private void TrimGameInfoCache()
+    {
+        var excess = _gameInfoCache.Count - MaxGameInfoCacheEntries;
+        if (excess <= 0) return;
+        foreach (var key in _gameInfoCache.OrderBy(e => e.Value.CachedAt).Take(excess).Select(e => e.Key).ToList())
+        {
+            _gameInfoCache.Remove(key);
+        }
     }
 
     private async Task<uint> GetMostRecentGameAppIdAsync(string steamId64, CancellationToken ct)

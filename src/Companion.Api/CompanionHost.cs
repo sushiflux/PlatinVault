@@ -140,13 +140,16 @@ public static class CompanionHost
         builder.Services.AddSingleton<LiveConnectionCounter>();
         builder.Services.AddSingleton<LiveAnnouncer>();
         builder.Services.AddSingleton<UnlockWatermarkStore>();
+        // TryAdd: tests bring their own (with a clock they move by hand)
+        builder.Services.TryAddSingleton(sp => new LiveTrackingGate(sp.GetRequiredService<IServiceScopeFactory>()));
         builder.Services.AddSingleton<SecretStore>();
         // Where the Steam client of this computer lives: Companion:Steam:Root, the setting "Steam-Ordner" (applied after the migration,
         // see BuildAsync, and kept in sync by SettingsStore), the environment and the platform's own search. TryAdd: tests bring their own.
         builder.Services.TryAddSingleton(sp => new SteamLocationProvider(
             new SteamLocatorInput { ConfiguredRoot = sp.GetRequiredService<IOptions<CompanionOptions>>().Value.Steam.Root },
             sp.GetRequiredService<ILogger<SteamLocationProvider>>()));
-        builder.Services.AddSingleton<SteamLocalStatsService>();
+        // TryAdd: tests bring their own (a fixed running game instead of the registry of the computer that runs them)
+        builder.Services.TryAddSingleton<SteamLocalStatsService>();
         builder.Services.AddSingleton<SteamOpenIdService>();
         builder.Services.AddSingleton<TranslationService>();
         builder.Services.AddSingleton<AchievementPercentageService>();

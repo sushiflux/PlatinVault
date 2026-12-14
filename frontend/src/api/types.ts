@@ -36,6 +36,9 @@ export type CardPosition = Exclude<NotificationPosition, 'fullscreen'>
  */
 export type PopupTarget = 'app' | 'overlay' | 'both'
 
+/** Setting "live.popup_scope": live trophy pop-ups for every game played on Steam ('all', default) or only games in the collection ('vault'). */
+export type PopupScope = 'all' | 'vault'
+
 export type RarityTier = 'Bronze' | 'Silver' | 'Gold' | 'Platinum'
 
 /** Selectable trophy sound themes (see utils/audio.ts and /public/sounds/<theme>/). */
@@ -553,6 +556,8 @@ export interface SettingsResponseDto {
   soundTheme: SoundTheme
   popupPosition: NotificationPosition
   popupTarget: PopupTarget
+  // Which games get live pop-ups; missing on an older server = 'all'
+  popupScope?: PopupScope
   // Setting "live.popup_seconds": how long a trophy popup stays on screen, whole seconds 2..10 (default 5)
   popupSeconds: number
   // Steam language name for achievement texts ("german" / "english"); follows uiLanguage, never edited on its own
@@ -767,6 +772,8 @@ export interface UpdateSettingsRequest {
   soundTheme?: SoundTheme
   popupPosition?: NotificationPosition
   popupTarget?: PopupTarget
+  // Omitted = keep; anything but 'all' / 'vault' is refused with 400
+  popupScope?: PopupScope
   // Whole seconds 2..10 (anything else is refused with 400); omitted = keep
   popupSeconds?: number
   // "de" or "en"; the server also sets the Steam achievement language from it

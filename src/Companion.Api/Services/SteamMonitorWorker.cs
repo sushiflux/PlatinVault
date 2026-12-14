@@ -1,13 +1,12 @@
-using Companion.Api.Data;
 using Companion.Api.Hubs;
 using Microsoft.AspNetCore.SignalR;
-using Microsoft.EntityFrameworkCore;
 
 namespace Companion.Api.Services;
 
 /// <summary>
 /// Background worker that watches the running Steam game every 350 ms and announces trophy &amp; platinum events (through
-/// <see cref="LiveAnnouncer"/>: SignalR, the in-process feed and the catch-up log). Only games in the vault are tracked.
+/// <see cref="LiveAnnouncer"/>: SignalR, the in-process feed and the catch-up log). Which running games are tracked is decided by
+/// <see cref="LiveTrackingGate"/> (setting "live.popup_scope": every running Steam game, or only games in the vault).
 /// The 350 ms loop itself is cheap (registry value + file timestamp); the achievement list is only rebuilt when the
 /// local Steam stats file changes, the game changes, or every 60 s as a safety net (<see cref="LocalStatsSchedule"/>) - so
 /// Steam's servers are not hit several times per second. Unlocks reported by the realtime bridge are announced right away by
@@ -16,14 +15,13 @@ namespace Companion.Api.Services;
 /// </summary>
 public sealed class SteamMonitorWorker(
     SteamLiveTrackerService liveTracker,
-    IServiceScopeFactory scopeFactory,
+    LiveTrackingGate trackingGate,
     IHubContext<AchievementHub> hubContext,
     LiveAnnouncer announcer,
     UnlockWatermarkStore watermarks,
     ILogger<SteamMonitorWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(350);
-    private static readonly TimeSpan TrackedGamesRefresh = TimeSpan.FromSeconds(5);
     // The same failure is logged once and then at most every minute, not every 350 ms
     private static readonly TimeSpan ErrorLogInterval = TimeSpan.FromMinutes(1);
 
@@ -32,8 +30,6 @@ public sealed class SteamMonitorWorker(
     private uint _lastAppId;
     private bool _bridgeActive;
     private bool _missingStatsFileLogged;
-    private HashSet<int> _trackedAppIds = [];
-    private DateTime _trackedAppIdsLoadedAt = DateTime.MinValue;
     private string? _lastErrorText;
     private DateTime _lastErrorLoggedAt = DateTime.MinValue;
 
@@ -80,7 +76,8 @@ public sealed class SteamMonitorWorker(
     private async Task CheckCoreAsync(CancellationToken ct)
     {
         var runningAppId = liveTracker.GetRunningAppId();
-        var tracked = runningAppId > 0 && (await GetTrackedAppIdsAsync(ct)).Contains((int)runningAppId);
+        // The scope setting ("all" / "vault") and the vault list are cached in the gate for a few seconds
+        var tracked = await trackingGate.IsTrackedAsync(runningAppId, ct);
         var currentAppId = tracked ? runningAppId : 0;
 
         if (currentAppId != _lastAppId)
@@ -244,26 +241,5 @@ public sealed class SteamMonitorWorker(
         _lastErrorText = text;
         _lastErrorLoggedAt = now;
         logger.LogWarning(ex, "Fehler im SteamMonitorWorker-Zyklus - Freischaltungen werden in diesem Moment nicht erkannt, neuer Versuch in {Seconds} s.", LocalStatsSchedule.RetryDelay.TotalSeconds);
-    }
-
-    /// <summary>Steam AppIDs of vault games with achievements enabled, reloaded from the database every few seconds.</summary>
-    private async Task<HashSet<int>> GetTrackedAppIdsAsync(CancellationToken ct)
-    {
-        if (DateTime.UtcNow - _trackedAppIdsLoadedAt < TrackedGamesRefresh)
-        {
-            return _trackedAppIds;
-        }
-
-        using var scope = scopeFactory.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<CompanionDbContext>();
-        var appIds = await db.Games
-            .AsNoTracking()
-            .Where(g => g.SteamAppId != null)
-            .Select(g => g.SteamAppId!.Value)
-            .ToListAsync(ct);
-
-        _trackedAppIds = [.. appIds];
-        _trackedAppIdsLoadedAt = DateTime.UtcNow;
-        return _trackedAppIds;
     }
 }

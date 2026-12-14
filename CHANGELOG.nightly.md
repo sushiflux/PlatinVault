@@ -7,6 +7,11 @@
 <a name="english"></a>
 ## English
 
+## v2026.12.35.0.760 (α)
+
+### Live, Pop-ups & Statistics
+- ✨ **New:** New setting “Trophy pop-ups for” under Settings › Live & Sound: with “Every game you play” (default), pop-ups also appear for Steam games you have not added. “Only games in PlatinVault” shows them only for games in your collection, as before.
+
 ## v2026.12.34.0.181 (α)
 
 ### Overview & Games
@@ -236,6 +241,11 @@
 
 <a name="deutsch"></a>
 ## Deutsch
+
+## v2026.12.35.0.760 (α)
+
+### Live, Popups & Statistiken
+- ✨ **Neu:** Neue Einstellung „Trophäen-Popups für“ unter Einstellungen › Live & Sound: Mit „Jedes gespielte Spiel“ (Standard) erscheinen Popups auch für Steam-Spiele, die du nicht hinzugefügt hast. „Nur Spiele in PlatinVault“ zeigt sie wie bisher nur für Spiele in deiner Sammlung.
 
 ## v2026.12.34.0.181 (α)
 

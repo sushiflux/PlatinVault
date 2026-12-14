@@ -694,7 +694,9 @@ public sealed record SettingsResponseDto(
     // How long a trophy popup stays on screen, in whole seconds (setting "live.popup_seconds", 2..10, default 5)
     int PopupSeconds = Settings.SettingsStore.DefaultPopupSeconds,
     // Visual design of the UI (setting "ui.design"): "light" (default) / "classic"
-    string UiDesign = Settings.SettingsStore.DefaultUiDesign
+    string UiDesign = Settings.SettingsStore.DefaultUiDesign,
+    // Which running Steam games get live pop-ups (setting "live.popup_scope"): "all" (default) / "vault" (only games that are in the vault)
+    string PopupScope = Settings.SettingsStore.DefaultPopupScope
 );
 
 /// <summary>
@@ -796,7 +798,9 @@ public sealed record UpdateSettingsRequest(
     // A double on purpose: "5.5" reaches the validation and gets the bilingual message instead of a generic binding error.
     double? PopupSeconds = null,
     // "light" / "classic" (anything else is rejected with 400): null = keep what is stored
-    string? UiDesign = null
+    string? UiDesign = null,
+    // "all" / "vault" (anything else is rejected with 400): null = keep what is stored
+    string? PopupScope = null
 );
 
 public sealed record AiProviderModelsRequestDto(

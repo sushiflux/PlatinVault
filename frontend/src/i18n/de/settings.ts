@@ -76,6 +76,13 @@ const settings = {
       // Everywhere else (browser, Unraid/Docker): the overlay choices are disabled
       onlyDesktop: 'Im Spiel geht nur mit dem Windows-Programm – hier erscheint das Popup immer in der App.',
     },
+    // "Trophäen-Popups für": which games get live pop-ups (setting live.popup_scope)
+    scope: {
+      label: 'Trophäen-Popups für',
+      all: 'Jedes gespielte Spiel',
+      vault: 'Nur Spiele in PlatinVault',
+      hint: 'Bei „Jedes gespielte Spiel“ erscheinen Popups auch für Spiele, die du nicht hinzugefügt hast. „Nur Spiele in PlatinVault“ zeigt sie nur für Spiele in deiner Sammlung.',
+    },
     // The example popup shown when a position is clicked
     preview: {
       name: 'Trophäen-Popup Vorschau',
